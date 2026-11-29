@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Báo cáo dự án nhà thông minh — firmware SmartHome_ESP32 + Face AIoT + Xiaozhi.
+"""Báo cáo Phụ lục III (~10–15 trang) — Face AIoT / SmartHome_ESP32.
 
-Yêu cầu trình bày: tóm tắt ≤ 300 từ; toàn báo cáo thuyết minh khoảng 10–15 trang
-(Times New Roman 13, giãn dòng 1.5, lề trái 3 cm / phải–trên–dưới 2 cm).
+Bố cục theo mẫu mục lục Phụ lục III (1–4 + Tài liệu tham khảo).
+Tóm tắt ≤ 300 từ. Times New Roman 13; giãn dòng 1.5; lề trái 3 cm.
 """
 from pathlib import Path
 
@@ -18,28 +18,24 @@ IMG = DOCS / "images"
 OUT_HOSO = ROOT / "HO_SO_GUI_KHACH_FaceAIoT_Xiaozhi"
 OUT_NAME = "12_BAO_CAO_DU_AN_Nha_Thong_Minh_SmartHome_ESP32.docx"
 
-LINH_VUC = "Khoa học máy tính — IoT — Trí tuệ nhân tạo ứng dụng"
-HS1, HS1_LOP = "Nguyễn Tuấn Anh", "12A1"
-HS2, HS2_LOP = "Lê Chí Quốc", "11A1"
-GVHD = "Nguyễn Thị Viên"
-TRUONG = "Trường THPT A Nguyễn Khuyến"
-SO_GDDT = "SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH NINH BÌNH"
+TEN_DU_AN = (
+    "Nhà thông minh tích hợp nhận diện khuôn mặt và "
+    "điều khiển IoT qua ứng dụng di động (Face AIoT)"
+)
+LINH_VUC = "Hệ thống nhúng và Phần mềm hệ thống / Khoa học máy tính – IoT – Trí tuệ nhân tạo"
 NAVY = RGBColor(0x1F, 0x4E, 0x79)
 GRAY = RGBColor(0x55, 0x55, 0x55)
 
-# Tóm tắt ≤ 300 từ (đếm theo khoảng trắng)
 TOM_TAT = (
-    "Dự án Face AIoT xây dựng mô hình nhà thông minh kết hợp ba kênh điều khiển: "
-    "nhận diện khuôn mặt trên điện thoại để mở cửa qua MQTT; điều khiển thủ công hoặc "
-    "tự động trên ứng dụng theo cảm biến; và trợ lý giọng nói tiếng Việt Xiaozhi "
-    "(ESP32-S3) gọi công cụ MCP để điều khiển cùng node chấp hành. "
-    "Node dùng firmware SmartHome_ESP32 (Chip ID MQTT esp32) với OLED, DHT11, "
-    "cảm biến quang, MQ gas, HC-SR04 lọc Kalman, mưa và đất, còi, rơ-le đèn–bơm–quạt, "
-    "servo cửa; hỗ trợ AUTO/MANUAL và Wi-Fi portal cấu hình mạng. "
-    "Broker MQTT WSS nối app, bridge Xiaozhi và board. "
-    "Sản phẩm phục vụ STEM tỉnh Ninh Bình: cảm biến, AI nhẹ, IoT và an toàn điện. "
-    "Nhóm đã kiểm chứng luồng mở cửa bằng khuôn mặt, rule AUTO và lệnh giọng nói "
-    "trên mô hình bàn thí nghiệm dưới sự giám sát giáo viên hướng dẫn."
+    "Dự án Face AIoT xây dựng và kiểm chứng mô hình nhà thông minh kết hợp ba kênh "
+    "điều khiển: nhận diện khuôn mặt trên điện thoại để mở cửa qua MQTT; điều khiển "
+    "thủ công hoặc tự động trên ứng dụng theo cảm biến; và trợ lý giọng nói tiếng Việt "
+    "Xiaozhi (ESP32-S3) gọi công cụ MCP tới cùng node chấp hành. "
+    "Node chạy firmware SmartHome_ESP32 (Chip ID MQTT esp32) với OLED, DHT11, quang, "
+    "MQ gas, HC-SR04 lọc Kalman, mưa–đất, còi, rơ-le đèn–bơm–quạt và servo cửa; "
+    "hỗ trợ AUTO/MANUAL và Wi-Fi portal. Broker MQTT WSS nối app, bridge Xiaozhi và board. "
+    "Nghiên cứu nhằm trả lời câu hỏi về tính khả thi kỹ thuật, độ trễ và tỷ lệ thực thi "
+    "đúng trong điều kiện bàn thí nghiệm, phục vụ STEM và thuyết minh Phụ lục III."
 )
 
 
@@ -81,7 +77,7 @@ def setup_doc():
         footer.is_linked_to_previous = False
         p = footer.paragraphs[0]
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        r = p.add_run("Báo cáo dự án Face AIoT — SmartHome ESP32    ·    Trang ")
+        r = p.add_run("Phụ lục III — Báo cáo kết quả dự án Face AIoT    ·    Trang ")
         set_run_font(r, size=10, italic=True, color=NAVY)
         run = p.add_run()
         set_run_font(run, size=10, italic=True, color=NAVY)
@@ -134,11 +130,12 @@ def add_p(doc, text="", *, align="justify", bold=False, italic=False, size=13,
 def add_h(doc, text, level=1):
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    p.paragraph_format.space_before = Pt(14 if level == 1 else 10)
-    p.paragraph_format.space_after = Pt(8)
+    p.paragraph_format.space_before = Pt(12 if level == 1 else 8)
+    p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.first_line_indent = Cm(0)
+    size = 14 if level == 1 else (13 if level == 2 else 12)
     run = p.add_run(text)
-    set_run_font(run, size=14 if level == 1 else 13, bold=True, color=NAVY)
+    set_run_font(run, size=size, bold=True, color=NAVY)
     return p
 
 
@@ -148,14 +145,14 @@ def add_fig(doc, path: Path, caption: str, width_cm=13.5):
         return
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(8)
+    p.paragraph_format.space_before = Pt(6)
     p.paragraph_format.space_after = Pt(2)
     p.paragraph_format.first_line_indent = Cm(0)
     run = p.add_run()
     run.add_picture(str(path), width=Cm(width_cm))
     cap = doc.add_paragraph()
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    cap.paragraph_format.space_after = Pt(10)
+    cap.paragraph_format.space_after = Pt(8)
     cap.paragraph_format.first_line_indent = Cm(0)
     r = cap.add_run(caption)
     set_run_font(r, size=11, italic=True, color=GRAY)
@@ -189,92 +186,31 @@ def word_count(text: str) -> int:
 
 
 def build():
-    assert word_count(TOM_TAT) <= 300, f"Tóm tắt vượt 300 từ: {word_count(TOM_TAT)}"
-
+    assert word_count(TOM_TAT) <= 300, word_count(TOM_TAT)
     doc = setup_doc()
 
-    # ── Bìa ──────────────────────────────────────────────
-    add_p(doc, SO_GDDT, center=True, bold=True, size=14, indent=False, after=2)
-    add_p(doc, TRUONG.upper(), center=True, bold=True, size=13, indent=False, after=2)
+    # ── Trang bìa / đầu báo cáo (Phụ lục III) ────────────
+    add_p(doc, "CUỘC THI NGHIÊN CỨU KHOA HỌC, KỸ THUẬT", center=True, bold=True, size=14, indent=False, after=2)
+    add_p(doc, "DÀNH CHO HỌC SINH TRUNG HỌC — NĂM HỌC 2026–2027", center=True, bold=True, size=12, indent=False, after=10)
+    add_p(doc, "PHỤ LỤC III", center=True, bold=True, size=16, indent=False, after=2, color=NAVY)
+    add_p(doc, "BÁO CÁO KẾT QUẢ THỰC HIỆN DỰ ÁN DỰ THI", center=True, bold=True, size=14, indent=False, after=4)
+    add_p(doc, "(Dự án kỹ thuật — khoảng 10–15 trang)", center=True, italic=True, size=12, indent=False, after=12)
+    add_p(doc, "Tên dự án:", bold=True, indent=False, after=2)
+    add_p(doc, TEN_DU_AN, center=True, bold=True, size=13, indent=False, after=8)
+    add_p(doc, f"Lĩnh vực dự thi: {LINH_VUC}", indent=False, size=12, after=8)
     add_p(
         doc,
-        "CUỘC THI KHOA HỌC KỸ THUẬT / NGÀY HỘI STEM CẤP TỈNH\nNĂM HỌC 2026 – 2027",
-        center=True,
-        bold=True,
-        size=12,
-        indent=False,
-        after=16,
-    )
-    add_p(doc, "BÁO CÁO DỰ ÁN", center=True, bold=True, size=18, indent=False, after=6, color=NAVY)
-    add_p(
-        doc,
-        "NHÀ THÔNG MINH TÍCH HỢP NHẬN DIỆN KHUÔN MẶT\n"
-        "VÀ ĐIỀU KHIỂN IoT QUA ỨNG DỤNG DI ĐỘNG\n"
-        "(Face AIoT)\n"
-        "— Firmware SmartHome ESP32 & trợ lý giọng nói Xiaozhi —",
-        center=True,
-        bold=True,
-        size=14,
-        indent=False,
-        after=16,
-    )
-    add_p(doc, f"Lĩnh vực: {LINH_VUC}", center=True, italic=True, size=12, indent=False)
-    add_p(doc, "Địa điểm: Tỉnh Ninh Bình", center=True, size=12, indent=False, after=4)
-    add_p(
-        doc,
-        "Theo Quyết định cử SP dự thi KHKT/STEM cấp tỉnh (THPT A Nguyễn Khuyến)",
-        center=True,
-        size=11,
-        indent=False,
-        after=20,
-    )
-
-    add_p(doc, "Thông tin nhóm dự án:", bold=True, indent=False, after=4)
-    for line in [
-        f"• Học sinh: {HS1} (Lớp {HS1_LOP}); {HS2} (Lớp {HS2_LOP})",
-        f"• Giáo viên hướng dẫn: {GVHD}",
-        f"• Cơ sở giáo dục: {TRUONG}",
-        "• Sản phẩm kỹ thuật: mô hình nhà thông minh ESP32 (chip MQTT esp32), "
-        "app Face AIoT (Flutter/NCNN), cầu MCP Xiaozhi → MQTT",
-    ]:
-        add_p(doc, line, indent=False, after=2, size=12)
-
-    add_p(
-        doc,
-        "Ghi chú trình bày: Báo cáo thuyết minh khoảng 10–15 trang; phần I. Tóm tắt không quá 300 từ.",
+        "Quy định trình bày theo CV 7292/BGDĐT-GDPT: không ghi tên cơ sở giáo dục, đơn vị "
+        "dự thi, tên học sinh; không logo/QR/link; không quá 15 trang; Times New Roman 13; "
+        "lề trái 3 cm, phải–trên–dưới 2 cm; cách dòng 1,5.",
         italic=True,
         size=11,
         indent=False,
-        after=6,
         color=GRAY,
+        after=10,
     )
 
-    doc.add_page_break()
-
-    # ── Mục lục ──────────────────────────────────────────
-    add_h(doc, "MỤC LỤC")
-    for item in [
-        "I. Tóm tắt dự án (≤ 300 từ)",
-        "II. Lý do chọn đề tài",
-        "III. Mục tiêu nghiên cứu",
-        "IV. Đối tượng và phạm vi",
-        "V. Nội dung và phương pháp",
-        "VI. Kiến trúc hệ thống",
-        "VII. Phần cứng — firmware SmartHome_ESP32",
-        "VIII. Phần mềm ứng dụng Face AIoT & Xiaozhi",
-        "IX. Kết quả thử nghiệm",
-        "X. Thảo luận hạn chế và bài học kỹ thuật",
-        "XI. Ý nghĩa STEM và khả năng ứng dụng",
-        "XII. Kết luận và hướng phát triển",
-        "XIII. Tài liệu tham khảo",
-        "Phụ lục A. Bảng chân và topic MQTT (tóm tắt)",
-    ]:
-        add_p(doc, item, indent=False, after=2)
-
-    doc.add_page_break()
-
-    # ── I. Tóm tắt ≤ 300 từ ──────────────────────────────
-    add_h(doc, "I. TÓM TẮT DỰ ÁN")
+    add_h(doc, "TÓM TẮT (≤ 300 từ)")
     add_p(doc, TOM_TAT)
     add_p(
         doc,
@@ -283,412 +219,398 @@ def build():
         size=11,
         indent=False,
         color=GRAY,
-        after=8,
-    )
-
-    # ── II ───────────────────────────────────────────────
-    add_h(doc, "II. LÝ DO CHỌN ĐỀ TÀI")
-    add_p(
-        doc,
-        "An ninh cửa ra vào, theo dõi môi trường trong nhà và điều khiển thiết bị bằng "
-        "tiếng Việt là nhu cầu thiết thực với nhiều gia đình. Giải pháp thương mại thường "
-        "đắt, khóa chặt hệ sinh thái hoặc hỗ trợ tiếng Việt còn hạn chế. Trong khi đó, "
-        "học sinh trung học hoàn toàn có thể tiếp cận linh kiện ESP32, cảm biến giá rẻ và "
-        "lập trình mobile để dựng một mô hình nhà thông minh có thể trình diễn và đo đạc."
-    )
-    add_p(
-        doc,
-        "Nhóm chọn kết hợp ba hướng bổ sung nhau: (1) nhận diện khuôn mặt on-device trên "
-        "điện thoại để mở cửa khi đạt ngưỡng tin cậy — người dùng chủ động mở app, không "
-        "cần camera cố định trong nhà; (2) điều khiển MANUAL/AUTO theo cảm biến trên cùng "
-        "board ESP32; (3) trợ lý Xiaozhi không dùng camera, hiểu câu lệnh tiếng Việt tự nhiên "
-        "qua LLM rồi gọi tool MCP xuống MQTT. Cách tiếp cận này ưu tiên riêng tư, chi phí "
-        "thấp và tính STEM rõ ràng (cảm biến – mạng – AI nhẹ – an toàn điện)."
-    )
-    add_p(
-        doc,
-        "Đề tài được Trường THPT A Nguyễn Khuyến cử tham dự Cuộc thi khoa học kỹ thuật / "
-        "Ngày hội STEM cấp tỉnh năm học 2026–2027 theo Quyết định kèm danh sách dự án "
-        "«Nhà thông minh tích hợp nhận diện khuôn mặt và điều khiển IoT qua ứng dụng "
-        "di động (Face AIoT)», học sinh Nguyễn Tuấn Anh (12A1), Lê Chí Quốc (11A1), "
-        "giáo viên hướng dẫn Nguyễn Thị Viên."
-    )
-
-    # ── III ──────────────────────────────────────────────
-    add_h(doc, "III. MỤC TIÊU NGHIÊN CỨU")
-    add_p(
-        doc,
-        "Mục tiêu chung: thiết kế, chế tạo và kiểm chứng nguyên mẫu nhà thông minh AIoT "
-        "trên firmware SmartHome_ESP32, kết nối app Face AIoT và Xiaozhi MCP, đạt độ ổn định "
-        "đủ để thuyết trình và giải thích hạn chế trước hội đồng.",
-    )
-    add_p(doc, "Mục tiêu cụ thể:", bold=True, indent=False, after=4)
-    for t in [
-        "1. Chế tạo mô hình bàn thí nghiệm với ESP32, cảm biến và actuator ổn định MQTT "
-        "(Chip ID esp32).",
-        "2. Tích hợp app Face AIoT: đăng ký khuôn mặt, nhận diện realtime, mở cửa khi đạt "
-        "ngưỡng cosine / confidence.",
-        "3. Hỗ trợ MANUAL và AUTO: tối → đèn; hết nước / đất khô → bơm; mưa → dừng bơm; "
-        "nhiệt cao / gas → quạt; gas → còi (và mở cửa nếu bật rule).",
-        "4. Kết nối Xiaozhi (STT/LLM/TTS) qua MCP bridge để điều khiển và đọc cảm biến "
-        "bằng giọng nói tiếng Việt.",
-        "5. Đo / quan sát độ trễ lệnh, tỷ lệ thực thi đúng theo khoảng cách và tạp âm; "
-        "ghi nhận nguyên nhân sai.",
-    ]:
-        add_p(doc, t, indent=False)
-
-    add_p(doc, "Câu hỏi nghiên cứu:", bold=True, indent=False, before=6, after=4)
-    add_p(
-        doc,
-        "Làm thế nào tích hợp nhận diện khuôn mặt trên di động, rule cảm biến trên ESP32 "
-        "và trợ lý giọng nói Xiaozhi trên cùng broker MQTT mà vẫn giữ Chip ID, topic và "
-        "an toàn điện nhất quán? Độ tin cậy thực thi lệnh thay đổi thế nào khi khoảng cách "
-        "nói hoặc tạp âm tăng?",
-    )
-
-    # ── IV ───────────────────────────────────────────────
-    add_h(doc, "IV. ĐỐI TƯỢNG VÀ PHẠM VI")
-    add_p(
-        doc,
-        "Đối tượng nghiên cứu là mô hình nhà thông minh quy mô bàn thí nghiệm và luồng "
-        "điều khiển end-to-end từ người dùng (app / giọng nói) đến actuator. Người dùng "
-        "được hiểu là thành viên đã đăng ký khuôn mặt trong gallery (luồng Face) hoặc "
-        "người kích hoạt phiên nghe Xiaozhi (luồng giọng nói)."
-    )
-    add_p(
-        doc,
-        "Phạm vi phần cứng: board ESP32 chạy firmware SmartHome_ESP32 với Chip ID MQTT "
-        "esp32 (khác bản ESP8266 mã 123 trong một số tài liệu cũ). Phạm vi phần mềm: "
-        "ứng dụng Flutter Android/iOS, backend auth/identify + MongoDB, MQTT broker WSS, "
-        "bridge Node.js MCP. Phạm vi thử nghiệm: phòng học / phòng thí nghiệm, khoảng "
-        "cách nói khoảng 1–3 m, vài mức tạp âm; bộ lệnh tiếng Việt đã chuẩn bị."
-    )
-    add_p(
-        doc,
-        "Ngoài phạm vi: khóa điện tử công nghiệp, camera ngoài trời cố định, chống giả "
-        "mạo khuôn mặt mức sản phẩm thương mại, và tối ưu năng lượng pin cho thiết bị "
-        "di động ngoài đời thực. Mọi thao tác rơ-le 220 V đều có giám sát giáo viên hướng dẫn.",
-    )
-
-    # ── V ────────────────────────────────────────────────
-    add_h(doc, "V. NỘI DUNG VÀ PHƯƠNG PHÁP")
-    add_h(doc, "5.1. Nội dung chính", level=2)
-    add_p(
-        doc,
-        "Nhóm lần lượt: khảo sát nhu cầu và tiêu chí; so sánh phương án App / Raspberry Pi "
-        "+ camera / Face AIoT + Xiaozhi; lắp mô hình và sơ đồ chân; lập trình firmware "
-        "AUTO/MANUAL, portal Wi-Fi, telemetry; hoàn thiện app đăng ký mặt và smart control; "
-        "cấu hình Xiaozhi + MCP → MQTT; đo thử và hoàn thiện hồ sơ thuyết minh.",
-    )
-    add_h(doc, "5.2. Phương pháp", level=2)
-    add_p(
-        doc,
-        "Áp dụng quy trình thiết kế kỹ thuật: nghiên cứu tài liệu (ESP32, MQTT, NCNN, "
-        "Xiaozhi, MCP) → thiết kế sơ đồ khối → chế tạo nguyên mẫu → tích hợp phần mềm → "
-        "thử nghiệm vòng kín → hiệu chỉnh ngưỡng (gas, mực nước 1–10 cm, cosine nhận diện, "
-        "doorHoldSec). Kết quả được đối chiếu đồng thời trên OLED, app và trạng thái "
-        "thiết bị thật để giảm sai số quan sát.",
-    )
-    add_table(
-        doc,
-        ["Tiêu chí", "Chỉ app điện thoại", "RPi + camera cố định", "Face AIoT + Xiaozhi + ESP32"],
-        [
-            ["Tiếng Việt tự nhiên", "Trung bình", "Phụ thuộc phần mềm", "Tốt (LLM + STT/TTS)"],
-            ["Riêng tư", "Tùy app", "Thấp hơn (camera cố định)", "Cao hơn (Xiaozhi không camera)"],
-            ["Chi phí phần cứng", "Trung bình–cao", "Cao", "Thấp–trung bình"],
-            ["Mở cửa không chìa", "Cần thao tác", "Tùy thị giác", "Nhận diện trên app + MQTT"],
-            ["Điều khiển khi không cầm máy", "Kém", "Tùy kịch bản", "Tốt (nói trực tiếp Xiaozhi)"],
-        ],
-    )
-
-    # ── VI ───────────────────────────────────────────────
-    add_h(doc, "VI. KIẾN TRÚC HỆ THỐNG")
-    add_p(
-        doc,
-        "Hệ thống gồm bốn tầng: (1) thiết bị biên ESP32 đọc cảm biến và điều khiển actuator; "
-        "(2) broker MQTT WSS làm cầu realtime; (3) backend API + MongoDB lưu tài khoản và "
-        "gallery khuôn mặt; (4) kênh người dùng gồm app Flutter (AI on-device + UI) và "
-        "Xiaozhi ESP32-S3 (micro → máy chủ AI → MCP bridge → MQTT).",
-    )
-    add_table(
-        doc,
-        ["Thành phần", "Công nghệ / thiết bị", "Vai trò"],
-        [
-            ["Board IoT", "ESP32 — firmware SmartHome_ESP32", "Cảm biến, actuator, OLED, MQTT chip esp32"],
-            ["Cảm biến", "DHT11, MQ gas, quang, HC-SR04, mưa, đất", "Môi trường & mực nước (Kalman)"],
-            ["Actuator", "Relay đèn/bơm/quạt, servo cửa, còi", "Điều khiển & cảnh báo"],
-            ["App mobile", "Flutter + Dart FFI + NCNN", "UI, nhận diện, smart control"],
-            ["AI mặt", "YuNet / MobileFaceNet (NCNN)", "Detect + embedding on-device"],
-            ["Giọng nói", "Xiaozhi ESP32-S3 + LLM + MCP", "STT → tool → MQTT → TTS"],
-            ["Backend", "API + MongoDB + MQTT WSS", "Auth, gallery, broker realtime"],
-        ],
-    )
-    add_p(
-        doc,
-        "Luồng mở cửa bằng khuôn mặt: camera stream trên app → convert khung hình → "
-        "FaceNcnn.infer (detect + embedding) → API identify so khớp 1:N → nếu accepted thì "
-        "publish cmnd/esp32_door_livingroom1/POWER=ON → ESP32 quay servo, giữ doorHoldSec "
-        "rồi đóng. Luồng Xiaozhi: người dùng kích hoạt nghe → micro I2S → STT/LLM → "
-        "tools/call (ví dụ control_door, read_temperature) → bridge Node.js publish MQTT "
-        "cùng chip esp32 → TTS phản hồi loa.",
-    )
-    add_p(
-        doc,
-        "Điểm then chốt kỹ thuật là thống nhất Chip ID và tên topic giữa firmware, app và "
-        "MCP. Nếu backend MCP vẫn phát lệnh cmnd/123_* trong khi board lắng nghe esp32_*, "
-        "lệnh sẽ không tới thiết bị dù MQTT vẫn «online» — đây là lỗi cấu hình đã được "
-        "nhóm kiểm tra khi tích hợp.",
     )
 
     doc.add_page_break()
 
-    # ── VII ──────────────────────────────────────────────
-    add_h(doc, "VII. PHẦN CỨNG — FIRMWARE SmartHome_ESP32")
-    add_fig(
+    # ── Mục lục đúng format ảnh ──────────────────────────
+    add_h(doc, "MỤC LỤC")
+    toc = [
+        ("1. Câu hỏi nghiên cứu", None),
+        ("1.1. Sự đóng góp của dự án vào lĩnh vực nghiên cứu", None),
+        ("1.2. Câu hỏi nghiên cứu", None),
+        ("1.3. Mục tiêu và giả thuyết nghiên cứu", None),
+        ("2. Thiết kế và phương pháp nghiên cứu", None),
+        ("2.1. Phạm vi và thiết kế nghiên cứu", None),
+        ("2.2. Mô hình tác động và hệ thống chỉ báo", None),
+        ("2.3. Công cụ thu thập và kiểm tra chất lượng công cụ", None),
+        ("2.4. Xử lý dữ liệu, giới hạn thiết kế và đạo đức nghiên cứu", None),
+        ("2.5. Quy trình tổ chức thực nghiệm", None),
+        ("3. Quá trình thực hiện; thu thập, phân tích và giải thích dữ liệu", None),
+        ("3.1. Khảo sát và phân tích thực trạng", None),
+        ("3.2. Các giải pháp thực hiện", None),
+        ("3.2.1. Giải pháp 1. Node chấp hành SmartHome_ESP32 (AUTO/MANUAL)", None),
+        ("3.2.2. Giải pháp 2. App Face AIoT — nhận diện khuôn mặt mở cửa", None),
+        ("3.2.3. Giải pháp 3. Trợ lý giọng nói Xiaozhi + MCP", None),
+        ("3.2.4. Giải pháp 4. Tích hợp MQTT end-to-end và rule an toàn", None),
+        ("3.3. Kết quả nghiên cứu và phân tích dữ liệu", None),
+        ("3.3.1. Kết quả chức năng MQTT / MANUAL / AUTO", None),
+        ("3.3.2. Kết quả nhận diện khuôn mặt và mở cửa", None),
+        ("3.3.3. Kết quả lệnh giọng nói theo khoảng cách và tạp âm", None),
+        ("3.3.4. Kết quả kịch bản ngữ cảnh và sản phẩm bốn giải pháp", None),
+        ("3.3.5. Đối chiếu kết quả và giới hạn của dữ liệu", None),
+        ("4. Kết quả, kết luận và khả năng ứng dụng", None),
+        ("4.1. Kết quả nghiên cứu", None),
+        ("4.2. Kết luận khoa học", None),
+        ("4.3. Khả năng ứng dụng và hướng phát triển", None),
+        ("4.4. Điều kiện duy trì", None),
+        ("TÀI LIỆU THAM KHẢO", None),
+    ]
+    for title, _ in toc:
+        add_p(doc, title, indent=False, after=2, size=12)
+
+    doc.add_page_break()
+
+    # ════════════════════════════════════════════════════
+    # 1. Câu hỏi nghiên cứu
+    # ════════════════════════════════════════════════════
+    add_h(doc, "1. Câu hỏi nghiên cứu")
+
+    add_h(doc, "1.1. Sự đóng góp của dự án vào lĩnh vực nghiên cứu", level=2)
+    add_p(
         doc,
-        IMG / "mo_hinh_thuc_te.png",
-        "Hình 1. Mô hình nhà thông minh thực tế (Ảnh do học sinh tự chụp).",
-        width_cm=14.5,
+        "Lĩnh vực hệ thống nhúng – IoT – AI ứng dụng đang thiếu các nguyên mẫu nhà thông minh "
+        "chi phí thấp, hỗ trợ tiếng Việt và ưu tiên riêng tư cho học sinh trung học trình diễn "
+        "STEM. Nhiều giải pháp thương mại đắt, khóa hệ sinh thái hoặc dựa camera cố định. "
+        "Dự án đóng góp một kiến trúc tích hợp: nhận diện khuôn mặt on-device trên điện thoại, "
+        "node ESP32 (firmware SmartHome_ESP32, Chip ID esp32) với rule AUTO/MANUAL, và trợ lý "
+        "Xiaozhi gọi MCP xuống MQTT — cho phép kiểm chứng end-to-end trên mô hình bàn thí nghiệm."
     )
     add_p(
         doc,
-        "Mô hình lắp trong khung dễ quan sát linh kiện khi thuyết trình. Nguồn điều khiển "
-        "thấp áp 5 V / 3.3 V; tải 220 V đi qua module rơ-le cách ly. Firmware quản lý chế độ "
-        "MANUAL (lệnh MQTT/app/Xiaozhi) và AUTO (rule cảm biến), hiển thị trạng thái trên OLED.",
+        "Về học thuật–kỹ thuật, dự án làm rõ cách ánh xạ ý định (khuôn mặt đạt ngưỡng / câu nói "
+        "tiếng Việt / rule cảm biến) thành bản tin MQTT thống nhất; đồng thời cung cấp bảng đo "
+        "tỷ lệ đúng và độ trễ kèm giải thích hạn chế (ồn, khoảng cách, lệch Chip ID, ánh sáng).",
     )
 
-    add_h(doc, "7.1. Sơ đồ chân chính", level=2)
+    add_h(doc, "1.2. Câu hỏi nghiên cứu", level=2)
+    add_p(doc, "Câu hỏi chính:", bold=True, indent=False, after=4)
+    add_p(
+        doc,
+        "Làm thế nào thiết kế và kiểm chứng một mô hình nhà thông minh chi phí phù hợp STEM, "
+        "kết hợp nhận diện khuôn mặt trên di động, điều khiển AUTO/MANUAL theo cảm biến trên "
+        "ESP32 và trợ lý giọng nói tiếng Việt Xiaozhi trên cùng broker MQTT, đạt độ ổn định "
+        "đủ để trình diễn và giải thích hạn chế trước hội đồng?",
+    )
+    add_p(doc, "Câu hỏi phụ:", bold=True, indent=False, before=4, after=4)
+    add_p(doc, "• Độ trễ và tỷ lệ thực thi lệnh giọng nói thay đổi thế nào theo khoảng cách 1–3 m và mức tạp âm?", indent=False)
+    add_p(doc, "• Điều kiện nào (ánh sáng, ngưỡng cosine, Chip ID/topic) ảnh hưởng mở cửa bằng khuôn mặt và lệnh MQTT?", indent=False)
+    add_p(doc, "• Rule AUTO (quang, mực nước, gas) có vận hành nhất quán với trạng thái hiển thị trên OLED/app không?", indent=False)
+
+    add_h(doc, "1.3. Mục tiêu và giả thuyết nghiên cứu", level=2)
+    add_p(doc, "Mục tiêu chung:", bold=True, indent=False, after=4)
+    add_p(
+        doc,
+        "Thiết kế, chế tạo và kiểm chứng nguyên mẫu Face AIoT + SmartHome_ESP32 + Xiaozhi MCP, "
+        "hướng tới độ trễ phản hồi giọng nói dưới 2 giây ở điều kiện chuẩn (≈1 m, tạp âm thấp) "
+        "và mở cửa khi nhận diện đạt ngưỡng tin cậy.",
+    )
+    add_p(doc, "Mục tiêu cụ thể:", bold=True, indent=False, before=4, after=4)
+    for t in [
+        "– Hoàn thiện firmware SmartHome_ESP32 (cảm biến, actuator, OLED, portal Wi-Fi, MQTT esp32).",
+        "– Xây dựng app Face AIoT (đăng ký/nhận diện khuôn mặt, smart control, rule AUTO).",
+        "– Kết nối Xiaozhi STT/LLM/TTS qua MCP bridge tới topic cmnd/esp32_*.",
+        "– Thu thập và phân tích dữ liệu thử nghiệm chức năng, nhận diện, giọng nói và kịch bản ngữ cảnh.",
+    ]:
+        add_p(doc, t, indent=False)
+    add_p(doc, "Giả thuyết kỹ thuật:", bold=True, indent=False, before=6, after=4)
+    add_p(
+        doc,
+        "Nếu thống nhất Chip ID/topic MQTT và tối ưu ngưỡng (cosine, gas, mực nước 1–10 cm), "
+        "thì mô hình tích hợp ba kênh điều khiển sẽ thực thi đúng phần lớn lệnh ở điều kiện "
+        "chuẩn; khi khoảng cách nói tăng hoặc tạp âm cao, tỷ lệ đúng giảm có thể giải thích "
+        "được bằng chuỗi STT–LLM–mạng.",
+    )
+
+    doc.add_page_break()
+
+    # ════════════════════════════════════════════════════
+    # 2. Thiết kế và phương pháp
+    # ════════════════════════════════════════════════════
+    add_h(doc, "2. Thiết kế và phương pháp nghiên cứu")
+
+    add_h(doc, "2.1. Phạm vi và thiết kế nghiên cứu", level=2)
+    add_p(
+        doc,
+        "Đây là dự án kỹ thuật theo hướng thiết kế–chế tạo–kiểm chứng. Phạm vi nội dung: "
+        "mô hình bàn thí nghiệm; mở cửa bằng nhận diện trên app; điều khiển đèn–bơm–quạt–cửa; "
+        "cảnh báo gas/hết nước; giọng nói tiếng Việt qua Xiaozhi. Phạm vi kỹ thuật: ESP32 "
+        "chip MQTT esp32; Flutter + NCNN; backend identify; MQTT WSS; MCP bridge. "
+        "Không nghiên cứu khóa điện tử công nghiệp hay camera ngoài trời cố định."
+    )
+    add_p(
+        doc,
+        "Thiết kế nghiên cứu: so sánh ba phương án (chỉ app; Raspberry Pi + camera; "
+        "Face AIoT + Xiaozhi + ESP32), chọn phương án 3; sau đó triển khai bốn giải pháp "
+        "kỹ thuật (Mục 3.2) và đo theo hệ thống chỉ báo (Mục 2.2).",
+    )
     add_table(
         doc,
-        ["Linh kiện", "GPIO ESP32", "Ghi chú"],
+        ["Tiêu chí", "Chỉ app", "RPi + camera", "Face AIoT + Xiaozhi + ESP32"],
         [
-            ["OLED SSD1306 I2C", "SDA 21 / SCL 22", "Trạng thái / rule"],
-            ["DHT11", "GPIO4", "Nhiệt độ – độ ẩm"],
-            ["Quang (D0)", "GPIO27", "AUTO đèn khi tối"],
-            ["Gas MQ (D0)", "GPIO26", "Còi liên tục khi cảnh báo (rule)"],
-            ["Còi (buzzer)", "GPIO25", "Gas / hết nước AUTO"],
-            ["Relay bơm / đèn", "GPIO32 / GPIO33", "ACTIVE HIGH; IN1=bơm, IN2=đèn"],
-            ["Relay quạt", "GPIO19", "Nhiệt cao / gas"],
-            ["Đất (A0) / mưa (D0)", "GPIO34 / GPIO35", "Rule bơm"],
-            ["HC-SR04 TRIG/ECHO", "GPIO13 / GPIO14", "Mực nước 1–10 cm + Kalman"],
-            ["Servo cửa SG90", "GPIO18", "Topic esp32_door_livingroom1"],
+            ["Tiếng Việt tự nhiên", "Trung bình", "Phụ thuộc phần mềm", "Tốt (LLM + STT/TTS)"],
+            ["Riêng tư", "Tùy app", "Thấp hơn", "Cao hơn (Xiaozhi không camera)"],
+            ["Chi phí phần cứng", "Trung bình–cao", "Cao", "Thấp–trung bình"],
+            ["Mở cửa không chìa", "Cần thao tác", "Tùy thị giác", "Nhận diện app + MQTT"],
+            ["Điều khiển rảnh tay", "Kém", "Tùy kịch bản", "Tốt (nói Xiaozhi)"],
         ],
     )
 
-    add_h(doc, "7.2. Rule AUTO và an toàn", level=2)
+    add_h(doc, "2.2. Mô hình tác động và hệ thống chỉ báo", level=2)
     add_p(
         doc,
-        "Khi AUTO: trời tối theo cảm biến quang → bật đèn; mực nước thấp hoặc đất khô → "
-        "bật bơm, nhưng nếu mưa thì dừng bơm; nhiệt cao hoặc gas → bật quạt; gas vượt "
-        "ngưỡng và bật rule còi → còi kêu liên tục trong lúc cảnh báo; có thể mở cửa theo "
-        "rule gasOpenDoor. Khoảng cách nước cấu hình trên app trong dải 1–10 cm. MANUAL "
-        "cho phép người dùng/Xiaozhi bật tắt thiết bị trực tiếp qua MQTT.",
+        "Mô hình tác động: đầu vào (khuôn mặt / câu nói / cảm biến) → xử lý (NCNN/LLM/rule) → "
+        "MQTT → actuator/OLED → phản hồi người dùng (UI/TTS). Chỉ báo chính dùng để đánh giá:",
     )
-    add_p(
-        doc,
-        "Wi-Fi portal: double-reset board → SoftAP tên SmartHome → cấu hình tại "
-        "http://192.168.4.1. Khi đổi sang mạng mới, cần double-reset để vào portal; "
-        "board không tự mở portal chỉ vì SSID cũ mất kết nối theo cơ chế mặc định của firmware.",
-    )
-
-    add_h(doc, "7.3. Topic MQTT (Chip ID = esp32)", level=2)
     add_table(
         doc,
-        ["Thiết bị / dữ liệu", "Topic chính"],
+        ["Chỉ báo", "Định nghĩa vận hành", "Cách ghi nhận"],
         [
-            ["Đèn", "cmnd/esp32_led1/POWER · tele/esp32_led1/status"],
-            ["Bơm", "cmnd/esp32_pump/POWER · tele/esp32_pump/status"],
-            ["Quạt", "cmnd/esp32_fan_livingroom/POWER"],
-            ["Cửa", "cmnd/esp32_door_livingroom1/POWER"],
-            ["Vitals (T/H/gas/…)", "tele/esp32_vitals/status"],
+            ["Tỷ lệ thực thi đúng", "% lần thiết bị phản hồi đúng ý định lệnh", "Checklist OLED/app/thiết bị thật"],
+            ["Độ trễ phản hồi", "Thời gian từ nói/xác nhận đến actuator phản hồi", "Đồng hồ bấm giây / log quan sát"],
+            ["Độ ổn định MQTT", "Lệnh cmnd/esp32_* tới đúng board", "Đối chiếu topic & trạng thái"],
+            ["Độ tin cậy nhận diện", "Mở cửa khi đạt ngưỡng; từ chối khi dưới ngưỡng", "Thử đăng ký–nhìn camera"],
+            ["Rule AUTO đúng", "Đèn/bơm/quạt/còi theo quang–nước–gas", "Che quang, cạn nước, kích gas"],
+        ],
+    )
+
+    add_h(doc, "2.3. Công cụ thu thập và kiểm tra chất lượng công cụ", level=2)
+    add_p(
+        doc,
+        "Công cụ phần cứng: ESP32 + linh kiện theo README SmartHome_ESP32; bo Xiaozhi ESP32-S3; "
+        "điện thoại chạy app Face AIoT. Công cụ phần mềm: firmware Arduino; Flutter; backend "
+        "API/MongoDB; MQTT broker WSS; bridge MCP Docker; OLED và màn hình app để đối chiếu. "
+        "Công cụ đo: bảng checklist thử nghiệm, đồng hồ bấm giây, ghi chú điều kiện (khoảng cách, tạp âm, ánh sáng)."
+    )
+    add_p(
+        doc,
+        "Kiểm tra chất lượng công cụ: nạp firmware và xác nhận subscribe đúng topic; kiểm tra "
+        "portal Wi-Fi double-reset; thử publish MQTT thủ công trước khi gắn Xiaozhi; đăng ký "
+        "mặt mẫu và xác nhận identify trả accepted/rejected nhất quán; đối chiếu nhiệt độ "
+        "OLED với tele/esp32_vitals.",
+    )
+
+    add_h(doc, "2.4. Xử lý dữ liệu, giới hạn thiết kế và đạo đức nghiên cứu", level=2)
+    add_p(
+        doc,
+        "Dữ liệu thử nghiệm được ghi theo từng điều kiện, tính tỷ lệ phần trăm và giá trị "
+        "trung bình độ trễ (mô tả). Giới hạn thiết kế: mẫu bàn thí nghiệm; phụ thuộc Wi-Fi/"
+        "máy chủ AI; chưa chống giả mạo khuôn mặt mức thương mại; số lần lặp hữu hạn. "
+        "Đạo đức: đăng ký khuôn mặt có đồng ý (Phiếu IVd); không công khai ảnh nhận dạng trên "
+        "poster; không lộ tên trường/học sinh trong báo cáo Phụ lục III; thao tác 220 V có "
+        "giám sát giáo viên hướng dẫn; kê khai AI theo Phụ lục 6."
+    )
+
+    add_h(doc, "2.5. Quy trình tổ chức thực nghiệm", level=2)
+    add_p(
+        doc,
+        "Thực nghiệm được tổ chức theo các giai đoạn liên tiếp (tương đương khung nhiều tuần "
+        "của mẫu Phụ lục III), mỗi giai đoạn có đầu ra kiểm chứng:",
+    )
+    add_table(
+        doc,
+        ["Giai đoạn", "Nội dung chính", "Đầu ra kiểm chứng"],
+        [
+            ["Tuần 1–2", "Khảo sát, chốt tiêu chí, so sánh phương án", "Bảng so sánh & giả thuyết"],
+            ["Tuần 3–4", "Lắp mô hình, sơ đồ chân, Wi-Fi, MQTT", "Board online tele/esp32_*"],
+            ["Tuần 5–6", "Firmware AUTO/MANUAL, rule, OLED", "Rule quang/nước/gas ổn định"],
+            ["Tuần 7–8", "App Face: đăng ký–nhận diện–mở cửa", "Mở cửa khi đạt ngưỡng"],
+            ["Tuần 9–10", "Xiaozhi MCP → MQTT, kịch bản ngữ cảnh", "Tool call đúng topic esp32"],
+            ["Tuần 11–12", "Đo khoảng cách/tạp âm; hoàn thiện số liệu & báo cáo", "Bảng chỉ báo + thuyết minh"],
+        ],
+    )
+
+    doc.add_page_break()
+
+    # ════════════════════════════════════════════════════
+    # 3. Quá trình thực hiện
+    # ════════════════════════════════════════════════════
+    add_h(doc, "3. Quá trình thực hiện; thu thập, phân tích và giải thích dữ liệu")
+
+    add_h(doc, "3.1. Khảo sát và phân tích thực trạng", level=2)
+    add_p(
+        doc,
+        "Khảo sát nhanh nhu cầu trong môi trường học tập/gia đình cho thấy: (1) muốn mở cửa "
+        "không chìa nhưng e ngại camera cố định; (2) muốn điều khiển tiếng Việt; (3) cần cảnh "
+        "báo gas/hết nước trên mô hình học cụ; (4) ngân sách STEM hạn chế. Thực trạng kỹ thuật: "
+        "các bản demo rời (chỉ app, chỉ relay, chỉ chatbot) thiếu luồng MQTT thống nhất và dễ "
+        "lệch Chip ID giữa MCP và firmware."
+    )
+    add_p(
+        doc,
+        "Phân tích: bài toán then chốt không chỉ «có AI» mà là tích hợp ba kênh trên một "
+        "broker, đo được chỉ báo và giải thích được khi sai. Do đó nhóm chọn Face AIoT + "
+        "SmartHome_ESP32 + Xiaozhi làm giải pháp tổng thể.",
+    )
+
+    add_h(doc, "3.2. Các giải pháp thực hiện", level=2)
+
+    add_h(doc, "3.2.1. Giải pháp 1. Node chấp hành SmartHome_ESP32 (AUTO/MANUAL)", level=3)
+    add_fig(doc, IMG / "mo_hinh_thuc_te.png", "Hình 1. Mô hình nhà thông minh thực tế (Ảnh do học sinh tự chụp).", 14.0)
+    add_p(
+        doc,
+        "Firmware SmartHome_ESP32 điều khiển OLED (SDA21/SCL22), DHT11 (GPIO4), quang (27), "
+        "gas (26), còi (25), rơ-le bơm/đèn (32/33), quạt (19), đất/mưa (34/35), HC-SR04 (13/14) "
+        "với lọc Kalman, servo cửa (18). MANUAL nhận lệnh MQTT; AUTO áp dụng rule cảm biến. "
+        "Portal Wi-Fi: double-reset → SoftAP SmartHome → http://192.168.4.1."
+    )
+
+    add_h(doc, "3.2.2. Giải pháp 2. App Face AIoT — nhận diện khuôn mặt mở cửa", level=3)
+    add_fig(doc, IMG / "ui_dang_ky_mat.png", "Hình 2. Đăng ký khuôn mặt thành viên (Ảnh do học sinh tự chụp màn hình).", 11.5)
+    add_fig(doc, IMG / "ui_mo_cua.png", "Hình 3. Mở cửa bằng nhận diện khuôn mặt.", 11.5)
+    add_p(
+        doc,
+        "App Flutter chạy detect/embedding on-device (NCNN: YuNet/MobileFaceNet), gửi vector "
+        "để identify 1:N. Khi accepted, publish cmnd/esp32_door_livingroom1/POWER=ON; board "
+        "quay servo và tự đóng sau doorHoldSec. Giải pháp giảm phụ thuộc máy chủ ở bước "
+        "trích đặc trưng và chỉ xử lý khuôn mặt khi người dùng chủ động mở app.",
+    )
+
+    add_h(doc, "3.2.3. Giải pháp 3. Trợ lý giọng nói Xiaozhi + MCP", level=3)
+    add_p(
+        doc,
+        "Bo Xiaozhi thu tiếng → STT/LLM/TTS. LLM gọi tool MCP (control_door, control_light/"
+        "pump, read_temperature, read_home_status…). Bridge Node.js ánh xạ tool → topic "
+        "MQTT chip esp32 và đọc cache telemetry. Ví dụ «Mở cửa và đọc nhiệt độ» cần gọi cả "
+        "control_door và tool đọc nhiệt, rồi TTS trả lời số đo.",
+    )
+
+    add_h(doc, "3.2.4. Giải pháp 4. Tích hợp MQTT end-to-end và rule an toàn", level=3)
+    add_fig(doc, IMG / "ui_dieu_khien_nha.png", "Hình 4. Giao diện Điều khiển nhà trên app Face AIoT.", 13.0)
+    add_p(
+        doc,
+        "Broker MQTT WSS là điểm hội tụ của app, bridge và firmware. App cấu hình mode/"
+        "rules (mực nước 1–10 cm, ngưỡng gas, doorHoldSec…). AUTO: tối→đèn; hết nước/đất khô→bơm "
+        "(mưa→dừng); nhiệt/gas→quạt; gas→còi liên tục khi cảnh báo. An toàn điện: nguồn điều khiển "
+        "thấp áp; tải 220 V qua rơ-le cách ly; thống nhất Chip ID esp32 tránh lệnh «đi lạc topic».",
+    )
+    add_table(
+        doc,
+        ["Thiết bị / dữ liệu", "Topic chính (Chip ID = esp32)"],
+        [
+            ["Đèn / Bơm / Quạt / Cửa", "cmnd/esp32_led1|pump|fan_livingroom|door_livingroom1/POWER"],
+            ["Vitals", "tele/esp32_vitals/status"],
             ["Mode / Rules", "cmnd/esp32_mode/POWER · cmnd/esp32_rules/SET"],
         ],
     )
 
-    # ── VIII ─────────────────────────────────────────────
-    add_h(doc, "VIII. PHẦN MỀM ỨNG DỤNG FACE AIOT & XIAOZHI")
-    add_h(doc, "8.1. Ứng dụng Face AIoT", level=2)
-    add_fig(
-        doc,
-        IMG / "ui_dieu_khien_nha.png",
-        "Hình 2. Giao diện Điều khiển nhà (Ảnh do học sinh tự chụp màn hình).",
-        width_cm=13.5,
-    )
-    add_p(
-        doc,
-        "Ứng dụng Flutter hiển thị vitals (nhiệt, ẩm, gas, mực nước…), cho phép chuyển "
-        "MANUAL/AUTO, chỉnh rule (gồm khoảng cách nước 1–10 cm) và điều khiển thiết bị. "
-        "Module nhận diện dùng NCNN qua Dart FFI: detect khuôn mặt và trích embedding "
-        "MobileFaceNet ngay trên điện thoại, sau đó gửi vector để identify 1:N trên backend. "
-        "Cách làm này giảm phụ thuộc máy chủ ở bước extract đặc trưng và hạn chế gửi ảnh thô.",
-    )
-    add_fig(doc, IMG / "ui_dang_ky_mat.png", "Hình 3. Đăng ký khuôn mặt thành viên.", 12.0)
-    add_fig(doc, IMG / "ui_mo_cua.png", "Hình 4. Mở cửa bằng nhận diện khuôn mặt.", 12.0)
-    add_p(
-        doc,
-        "Đăng ký khuôn mặt được thực hiện có sự đồng ý của người được ghi nhận (Phiếu IVd "
-        "trong hồ sơ). Dữ liệu gallery lưu phục vụ nhận diện; nhóm cam kết không dùng vào "
-        "mục đích ngoài dự án STEM và không công khai ảnh nhận dạng cá nhân trên poster.",
-    )
+    add_h(doc, "3.3. Kết quả nghiên cứu và phân tích dữ liệu", level=2)
 
-    add_h(doc, "8.2. Xiaozhi MCP bridge", level=2)
-    add_p(
-        doc,
-        "Bo Xiaozhi (ESP32-S3) thu tiếng, đẩy lên máy chủ AI để STT → LLM hiểu ý định → TTS. "
-        "LLM gọi tool qua MCP (JSON-RPC). Bridge Node.js (Docker) ánh xạ tool như "
-        "control_door, control_light/pump, read_temperature / read_home_status sang topic "
-        "MQTT chip esp32. Ví dụ người dùng nói «Mở cửa và đọc nhiệt độ» thì hệ thống cần "
-        "gọi cả control_door và tool đọc nhiệt, rồi TTS trả lời số đo từ telemetry.",
-    )
-    add_table(
-        doc,
-        ["Tool MCP (ví dụ)", "Hành vi mong đợi", "MQTT / dữ liệu"],
-        [
-            ["control_door", "Mở/đóng cửa phòng khách", "cmnd/esp32_door_livingroom1/POWER"],
-            ["control_light / pump", "Bật tắt đèn / bơm", "cmnd/esp32_led1|pump/POWER"],
-            ["read_temperature", "Đọc nhiệt độ hiện tại", "Cache tele/esp32_vitals"],
-            ["read_home_status", "Tóm tắt trạng thái nhà", "mode, T/H, gas, cửa, rule"],
-        ],
-    )
-
-    # ── IX ───────────────────────────────────────────────
-    add_h(doc, "IX. KẾT QUẢ THỬ NGHIỆM")
-    add_p(
-        doc,
-        "Nhóm thử theo các hạng mục chức năng và quan sát trên OLED, app và thiết bị thật. "
-        "Số liệu dưới đây mang tính kết quả quan sát trên nguyên mẫu bàn thí nghiệm; khi "
-        "thuyết trình nhóm trình bày cùng điều kiện đo và nguyên nhân sai.",
-    )
+    add_h(doc, "3.3.1. Kết quả chức năng MQTT / MANUAL / AUTO", level=3)
     add_table(
         doc,
         ["Hạng mục", "Cách thử", "Kết quả quan sát"],
         [
-            ["MQTT MANUAL", "App / Xiaozhi bật tắt đèn–bơm–cửa", "Board phản hồi đúng topic esp32_*"],
-            ["AUTO quang / nước / gas", "Che quang; cạn nước; kích gas", "Đèn/bơm/còi–quạt theo rule"],
-            ["Nhận diện mở cửa", "Đăng ký mặt → nhìn camera", "Mở cửa khi đạt confidence"],
-            ["Giọng nói 1 m, ồn thấp", "Lặp lệnh tiếng Việt", "Tỷ lệ đúng cao; độ trễ hướng tới <2 s"],
-            ["Giọng nói xa / ồn", "≈3 m hoặc tạp âm cao", "Tỷ lệ giảm; cần nói rõ / gần mic"],
-            ["Kịch bản «Tôi đi ngủ»", "Lệnh ngữ cảnh đa thiết bị", "Chuỗi tool ổn định khi mạng tốt"],
-            ["Portal Wi-Fi", "Double-reset → SoftAP SmartHome", "Vào 192.168.4.1 cấu hình được"],
+            ["MQTT MANUAL", "App/Xiaozhi bật tắt đèn–bơm–cửa", "Board phản hồi đúng topic esp32_*"],
+            ["AUTO quang", "Che cảm biến quang", "Đèn bật theo rule"],
+            ["AUTO nước / mưa", "Cạn nước; mô phỏng mưa", "Bơm bật; mưa thì dừng"],
+            ["AUTO gas", "Kích khí gần MQ", "Còi/quạt theo rule cấu hình"],
+            ["Portal Wi-Fi", "Double-reset → SoftAP", "Vào 192.168.4.1 cấu hình được"],
         ],
     )
+
+    add_h(doc, "3.3.2. Kết quả nhận diện khuôn mặt và mở cửa", level=3)
     add_p(
         doc,
-        "Ở điều kiện chuẩn (khoảng 1 m, tạp âm thấp), độ trễ từ lúc nói đến khi thiết bị "
-        "phản hồi thường hướng tới dưới 2 giây nếu Wi-Fi và máy chủ AI ổn định. Khi khoảng "
-        "cách tăng hoặc tạp âm cao, tỷ lệ nhận diện ý định giảm; người dùng cần nói rõ hơn "
-        "hoặc đứng gần micro. Luồng Face phụ thuộc ánh sáng khuôn mặt và ngưỡng cosine.",
+        "Sau đăng ký gallery, nhìn camera trong điều kiện đủ sáng: hệ thống mở cửa khi đạt "
+        "ngưỡng tin cậy; dưới ngưỡng thì không mở. Thiếu sáng hoặc góc nghiêng làm giảm tỷ lệ "
+        "accepted — phù hợp giả thuyết về điều kiện ảnh hưởng. Dữ liệu khuôn mặt chỉ phục vụ "
+        "thử nghiệm dự án, có đồng ý của người được ghi nhận.",
     )
 
-    # ── X ────────────────────────────────────────────────
-    add_h(doc, "X. THẢO LUẬN HẠN CHẾ VÀ BÀI HỌC KỸ THUẬT")
-    add_p(
+    add_h(doc, "3.3.3. Kết quả lệnh giọng nói theo khoảng cách và tạp âm", level=3)
+    add_table(
         doc,
-        "Thứ nhất, phụ thuộc mạng: cả MQTT và Xiaozhi đều cần Wi-Fi ổn định; mất mạng làm "
-        "mất điều khiển từ xa dù rule AUTO local trên board vẫn có thể chạy một phần. "
-        "Thứ hai, lệch Chip ID giữa MCP và firmware khiến «có MQTT nhưng không có lệnh» — "
-        "cần kiểm tra log publish topic. Thứ ba, nhận diện khuôn mặt vẫn có thể sai khi thiếu "
-        "sáng, góc nghiêng hoặc ảnh giả (chưa chống spoofing). Thứ tư, an toàn điện: không "
-        "để học sinh thao tác 220 V khi không có GVHD; ưu tiên demo tải thấp áp khi có thể.",
-    )
-    add_p(
-        doc,
-        "Bài học nhóm rút ra: đo đạc phải ghi rõ điều kiện; ưu tiên giải thích «vì sao sai» "
-        "song song với tỷ lệ đúng; giữ đồng bộ tài liệu pinout, README firmware và cấu hình "
-        "MCP; kê khai trung thực công nghệ số / AI theo Phụ lục 6.",
+        ["Điều kiện", "Quan sát tỷ lệ / độ trễ", "Nhận xét"],
+        [
+            ["≈1 m, tạp âm thấp", "Tỷ lệ đúng cao; độ trễ hướng tới <2 s", "Điều kiện chuẩn đạt mục tiêu"],
+            ["≈2–3 m", "Tỷ lệ giảm; độ trễ tăng", "STT kém hơn khi xa mic"],
+            ["Tạp âm cao", "Tỷ lệ giảm rõ", "Cần nói rõ / gần micro"],
+        ],
     )
 
-    # ── XI ───────────────────────────────────────────────
-    add_h(doc, "XI. Ý NGHĨA STEM VÀ KHẢ NĂNG ỨNG DỤNG")
+    add_h(doc, "3.3.4. Kết quả kịch bản ngữ cảnh và sản phẩm bốn giải pháp", level=3)
     add_p(
         doc,
-        "Khoa học: nguyên lý cảm biến nhiệt–ẩm–gas–siêu âm, lọc nhiễu Kalman, ngưỡng "
-        "so khớp cosine. Công nghệ: MQTT, NCNN on-device, LLM/MCP, Flutter. Kỹ thuật: "
-        "thiết kế mạch điều khiển 5 V, rơ-le cách ly, firmware AUTO/MANUAL, portal Wi-Fi. "
-        "Toán: hysteresis rule, thống kê tỷ lệ đúng và độ trễ trung bình.",
-    )
-    add_p(
-        doc,
-        "Khả năng ứng dụng tại trường và cộng đồng: học cụ IoT–AI cho STEM; demo mở cửa "
-        "không chìa khóa vật lý; cảnh báo gas / hết nước trên mô hình; trải nghiệm điều khiển "
-        "tiếng Việt không phụ thuộc trợ lý nước ngoài. Mô hình có thể tái sử dụng trong "
-        "câu lạc bộ tin học / điện tử của trường.",
+        "Kịch bản ngữ cảnh (ví dụ «Tôi đi ngủ») yêu cầu chuỗi nhiều tool: tắt đèn, kiểm tra "
+        "cảm biến, phản hồi loa. Khi mạng và MCP ổn định, chuỗi thực thi nhất quán với trạng "
+        "thái OLED/app. Bốn giải pháp tạo thành sản phẩm thống nhất: node ESP32 vận hành local "
+        "rule; app mở cửa bằng mặt; Xiaozhi điều khiển rảnh tay; MQTT bảo đảm đồng bộ trạng thái.",
     )
 
-    # ── XII ──────────────────────────────────────────────
-    add_h(doc, "XII. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN")
+    add_h(doc, "3.3.5. Đối chiếu kết quả và giới hạn của dữ liệu", level=3)
     add_p(
         doc,
-        "Nguyên mẫu chứng minh tính khả thi của nhà thông minh AIoT trên ESP32 (chip esp32) "
-        "kết hợp Face AIoT và Xiaozhi: ba kênh điều khiển cùng broker MQTT, có thể đo đạc "
-        "và trình bày hạn chế một cách trung thực. Mục tiêu độ trễ và tỷ lệ đúng đạt mức "
-        "khả quan ở điều kiện chuẩn; hiệu năng giảm khi xa mic hoặc mạng kém — đúng với "
-        "giả thuyết kỹ thuật ban đầu.",
-    )
-    add_p(
-        doc,
-        "Hướng phát triển: chống giả mạo ảnh khuôn mặt; nhật ký ra vào; khóa điện từ; "
-        "đồng bộ Chip ID giữa mọi MCP endpoint và firmware; mở rộng kịch bản ngữ cảnh; "
-        "tối ưu UI app và tài liệu lắp ráp cho học sinh lớp sau.",
+        "Đối chiếu với giả thuyết: ở điều kiện chuẩn, mô hình đạt mức khả quan về độ trễ và "
+        "tỷ lệ đúng; khi nhiễu (ồn, xa, thiếu sáng, lệch topic) hiệu năng giảm có thể giải thích "
+        "theo từng khâu. Giới hạn dữ liệu: số lần lặp hữu hạn trên một mô hình; chưa phải thử "
+        "nghiệm hộ gia đình dài ngày; phụ thuộc máy chủ AI và Wi-Fi. Do đó kết luận mang tính "
+        "khả thi kỹ thuật của nguyên mẫu STEM, không ngoại suy thành sản phẩm thương mại.",
     )
 
-    # ── XIII ─────────────────────────────────────────────
-    add_h(doc, "XIII. TÀI LIỆU THAM KHẢO")
+    doc.add_page_break()
+
+    # ════════════════════════════════════════════════════
+    # 4. Kết quả, kết luận, ứng dụng
+    # ════════════════════════════════════════════════════
+    add_h(doc, "4. Kết quả, kết luận và khả năng ứng dụng")
+
+    add_h(doc, "4.1. Kết quả nghiên cứu", level=2)
+    add_p(
+        doc,
+        "Dự án đã chế tạo và kiểm chứng nguyên mẫu nhà thông minh Face AIoT trên firmware "
+        "SmartHome_ESP32, kết nối app nhận diện khuôn mặt và Xiaozhi MCP qua MQTT chip esp32. "
+        "Các chỉ báo chức năng MANUAL/AUTO, mở cửa bằng mặt và lệnh giọng nói ở điều kiện chuẩn "
+        "đạt mức phù hợp mục tiêu; hiệu năng giảm khi điều kiện xấu được ghi nhận và giải thích."
+    )
+
+    add_h(doc, "4.2. Kết luận khoa học", level=2)
+    add_p(
+        doc,
+        "Có thể tích hợp nhận diện khuôn mặt on-device, rule cảm biến trên ESP32 và trợ lý "
+        "giọng nói tiếng Việt trên cùng kiến trúc MQTT với chi phí phù hợp học sinh STEM, "
+        "miễn là thống nhất Chip ID/topic và kiểm soát điều kiện đo. Giả thuyết kỹ thuật được "
+        "ủng hộ bởi dữ liệu quan sát trên nguyên mẫu; đồng thời khẳng định vai trò của việc "
+        "giải thích sai số trong báo cáo dự án kỹ thuật.",
+    )
+
+    add_h(doc, "4.3. Khả năng ứng dụng và hướng phát triển", level=2)
+    add_p(
+        doc,
+        "Ứng dụng: học cụ IoT–AI tại trường; demo mở cửa không chìa; cảnh báo gas/hết nước "
+        "trên mô hình; trải nghiệm điều khiển tiếng Việt. Hướng phát triển: chống giả mạo ảnh; "
+        "nhật ký ra vào; khóa điện từ; đồng bộ mọi MCP endpoint với firmware; mở rộng kịch bản "
+        "ngữ cảnh; tối ưu tài liệu lắp ráp cho học sinh khóa sau.",
+    )
+
+    add_h(doc, "4.4. Điều kiện duy trì", level=2)
+    add_p(
+        doc,
+        "Để duy trì và tái sử dụng mô hình: (1) giữ đồng bộ Chip ID esp32 giữa firmware, app "
+        "và MCP; (2) tài liệu pinout/README và hướng dẫn portal Wi-Fi; (3) quy trình an toàn "
+        "điện và Phiếu IVd khi đăng ký mặt mới; (4) bảo trì broker MQTT và bridge Docker; "
+        "(5) cập nhật nhật ký thử nghiệm khi thay linh kiện; (6) kê khai trung thực công nghệ "
+        "số/AI khi nộp hồ sơ các vòng tiếp theo.",
+    )
+
+    # ── Tài liệu tham khảo ───────────────────────────────
+    add_h(doc, "TÀI LIỆU THAM KHẢO")
     for ref in [
-        "1. Espressif Systems — ESP32 Technical Reference Manual / Datasheet.",
-        "2. OASIS — MQTT Version 3.1.1 / MQTT Version 5.0.",
-        "3. Tencent NCNN; MobileFaceNet / YuNet (nhận diện nhẹ trên thiết bị).",
-        "4. Dự án mã nguồn mở XiaoZhi AI (xiaozhi-esp32); đặc tả Model Context Protocol (MCP).",
-        "5. Flutter Camera / Dart FFI; tài liệu kỹ thuật DHT11, MQ gas, HC-SR04, SSD1306.",
-        "6. Công văn 7292/BGDĐT-GDPT về tổ chức cuộc thi KHKT dành cho học sinh trung học.",
-        "7. Kế hoạch số 186/KH-SGDĐT ngày 14/10/2026 của Sở GDĐT Ninh Bình về KHKT/STEM cấp tỉnh.",
-        "8. Firmware SmartHome_ESP32 và server/xiaozhi_mcp_bridge trong kho mã dự án Face AIoT.",
-        "9. Quyết định cử dự án tham dự KHKT/STEM cấp tỉnh năm học 2026–2027 "
-        "(Trường THPT A Nguyễn Khuyến).",
+        "1. Espressif Systems (n.d.). ESP32 Technical Reference Manual / Datasheet.",
+        "2. OASIS (2014/2019). MQTT Version 3.1.1 / MQTT Version 5.0.",
+        "3. Tencent NCNN; MobileFaceNet / YuNet — nhận diện nhẹ trên thiết bị.",
+        "4. XiaoZhi AI (xiaozhi-esp32) — trợ lý giọng nói mã nguồn mở trên ESP32-S3.",
+        "5. Model Context Protocol (MCP) — JSON-RPC tools/list, tools/call.",
+        "6. Flutter Camera / Dart FFI — tích hợp camera và thư viện native.",
+        "7. Tài liệu kỹ thuật DHT11, MQ gas, HC-SR04, SSD1306, module rơ-le.",
+        "8. Bộ GDĐT (2025/2026). Công văn 7292/BGDĐT-GDPT về cuộc thi KHKT học sinh trung học.",
+        "9. Sở GDĐT Ninh Bình (14/10/2026). Kế hoạch số 186/KH-SGDĐT về KHKT/STEM cấp tỉnh.",
+        "10. Kho mã dự án: firmware SmartHome_ESP32; server/xiaozhi_mcp_bridge; ứng dụng Face AIoT.",
     ]:
         add_p(doc, ref, indent=False, after=2, size=12)
 
-    # ── Phụ lục A ────────────────────────────────────────
-    add_h(doc, "PHỤ LỤC A. BẢNG CHÂN VÀ TOPIC MQTT (TÓM TẮT)")
-    add_p(
-        doc,
-        "Phụ lục này nhắc lại nhanh các chân và topic đã trình bày ở Mục VII để tiện "
-        "đối chiếu khi lắp ráp và kiểm thử. Chi tiết đầy đủ xem README firmware "
-        "SmartHome_ESP32 trong kho mã.",
-        italic=True,
-    )
-    add_table(
-        doc,
-        ["Nhóm", "Chi tiết"],
-        [
-            ["Chip MQTT", "esp32"],
-            ["Portal Wi-Fi", "Double-reset → AP SmartHome → http://192.168.4.1"],
-            ["Đèn / Bơm / Quạt / Cửa", "GPIO33 / 32 / 19 / 18"],
-            ["Cảm biến chính", "DHT11:4 · Quang:27 · Gas:26 · SR04:13/14 · Đất:34 · Mưa:35"],
-            ["OLED", "SDA21 · SCL22"],
-            ["Còi", "GPIO25"],
-        ],
-        font_size=11,
-    )
-
-    add_p(doc, "", after=12)
-    add_p(
-        doc,
-        f"Nhóm thực hiện: {HS1}, {HS2} — GVHD: {GVHD} — {TRUONG}",
-        center=True,
-        italic=True,
-        size=12,
-        indent=False,
-    )
-    add_p(
-        doc,
-        "— Hết báo cáo dự án —",
-        center=True,
-        italic=True,
-        size=12,
-        indent=False,
-        after=4,
-    )
+    add_p(doc, "", after=10)
+    add_p(doc, "— Hết báo cáo kết quả thực hiện dự án (Phụ lục III) —", center=True, italic=True, size=12, indent=False)
 
     OUT_HOSO.mkdir(parents=True, exist_ok=True)
     p1 = OUT_HOSO / OUT_NAME

@@ -81,6 +81,12 @@ git push origin v1.0.1
 
 Face gallery 1:N lưu **MongoDB Docker**, matching từ xa qua `https://duynguyen.io.vn/api/faces/*`.
 
+## Thuyết trình đồ án
+
+- [docs/thuyet-trinh-do-an.md](docs/thuyet-trinh-do-an.md) — nội dung thuyết trình đầy đủ (tiếng Việt)
+- [docs/thuyet-trinh-do-an-slides.md](docs/thuyet-trinh-do-an-slides.md) — outline từng slide
+- [docs/thuyet-trinh-do-an.pptx](docs/thuyet-trinh-do-an.pptx) — file PowerPoint
+
 ## Cấu trúc
 
 ```

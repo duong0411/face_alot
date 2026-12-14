@@ -75,9 +75,6 @@ class AppConfig {
   static String get teleSoil => 'tele/${chipId}_soil/status';
   static String get teleRain => 'tele/${chipId}_rain/status';
 
-  /// Cosine threshold (stem_chamcong_face default 0.45)
-  static const double matchThreshold = 0.45;
-
   /// Cooldown giữa 2 lần mở cửa (ms)
   static const int doorCooldownMs = 5000;
 }

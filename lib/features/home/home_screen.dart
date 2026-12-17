@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final id = _chipCtrl.text.trim();
     if (id.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nhập Chip ID của nhà (ví dụ esp32)')),
+        const SnackBar(content: Text('Nhập Chip ID của nhà')),
       );
       return;
     }
@@ -163,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _HubAction(
                       icon: Icons.home_rounded,
                       title: 'Điều khiển nhà',
-                      subtitle: 'Đèn · bơm · cửa · chế độ tự động',
+                      subtitle: 'Đèn · quạt · bơm · cửa',
                       accent: AppColors.sage,
                       delay: 0,
                       onTap: () => Navigator.push(
@@ -274,7 +274,7 @@ class _ChipIdCard extends StatelessWidget {
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => onSave(),
                     decoration: const InputDecoration(
-                      hintText: 'Ví dụ: esp32',
+                      hintText: 'Nhập Chip ID',
                       labelText: 'Chip ID',
                     ),
                   ),

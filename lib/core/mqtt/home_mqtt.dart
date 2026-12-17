@@ -15,20 +15,16 @@ class HomeVitals {
   bool gasAlert = false,
       dark = false,
       lightOn = false,
-      fanOn = false,
-      pumpOn = false,
       soilDry = false,
       raining = false,
       waterEmpty = false,
-      hasPump = false,
-      hasFan = false;
+      hasWater = false;
   String mode = 'MANUAL';
   DateTime? received;
   Map<String, dynamic> rules = {};
   bool get doorOpen => door > 10;
   bool get fresh =>
       received != null && DateTime.now().difference(received!).inSeconds < 20;
-  String get fanKey => hasPump ? 'fan' : 'fan_livingroom';
 
   void ingest(Map<String, dynamic> j) {
     if (j['light'] == null ||
@@ -42,10 +38,10 @@ class HomeVitals {
     gasAlert = j['gasAlert'] == 1;
     dark = j['dark'] == 1;
     lightOn = j['light'] == 'ON';
-    hasPump = j.containsKey('pump');
-    hasFan = j.containsKey('fan');
-    fanOn = j['fan'] == 'ON';
-    pumpOn = j['pump'] == 'ON';
+    hasWater =
+        j.containsKey('waterCm') &&
+        j.containsKey('soil') &&
+        j.containsKey('rain');
     door = (j['door'] as num).toInt();
     mode = j['mode'];
     final pct = j['soilPct'] ?? j['soil'];
@@ -127,9 +123,6 @@ class HomeMqtt extends ChangeNotifier {
         'mode',
         'rules',
         'led1',
-        'pump',
-        'fan',
-        'fan_livingroom',
         'door_livingroom1',
       ]) {
         c.subscribe(_topic(key), MqttQos.atMostOnce);
@@ -166,8 +159,6 @@ class HomeMqtt extends ChangeNotifier {
     } else if (['ON', 'OFF'].contains(j['value'])) {
       final on = j['value'] == 'ON';
       if (topic == _topic('led1')) v.lightOn = on;
-      if (topic == _topic('pump') && v.hasPump) v.pumpOn = on;
-      if (topic == _topic(v.fanKey) && v.hasFan) v.fanOn = on;
     }
   }
 
@@ -190,12 +181,7 @@ class HomeMqtt extends ChangeNotifier {
   void toggle(String key, bool on) {
     if (!ready) return;
     if (key != 'door_livingroom1' && vitals.mode == 'AUTO') return;
-    if (![
-      'led1',
-      'door_livingroom1',
-      if (vitals.hasPump) 'pump',
-      if (vitals.hasFan) vitals.fanKey,
-    ].contains(key)) {
+    if (!['led1', 'door_livingroom1'].contains(key)) {
       return;
     }
     _send('cmnd/${_chip}_$key/POWER', on ? 'ON' : 'OFF');

@@ -34,18 +34,14 @@ void main() {
         );
         await render();
         expect(tester.takeException(), isNull);
-        expect(find.text('Bơm nước'), pump ? findsOneWidget : findsNothing);
-        await tester.tap(find.text('Quạt'));
-        expect(calls.single, pump ? 'fan:false' : 'fan_livingroom:false');
-        if (pump) {
-          await tester.tap(find.text('Bơm nước'));
-          expect(calls.last, 'pump:true');
-        }
+        expect(find.text('Bơm nước'), findsNothing);
+        expect(find.text('Quạt'), findsNothing);
         await tester.tap(find.text('Đèn'));
         expect(calls.last, 'led1:true');
         v.mode = 'AUTO';
         await render();
-        await tester.tap(find.text('Quạt'));
+        await tester.tap(find.text('Đèn'));
+        expect(calls.length, 1);
         expect(calls.last, 'led1:true');
         await tester.tap(find.text('Cửa'));
         expect(calls.last, 'door_livingroom1:true');
@@ -54,7 +50,7 @@ void main() {
   }
   test('No second relay for incomplete telemetry; stale frames expire', () {
     final v = HomeVitals()..ingest({'door': 90, 'light': 'ON', 'mode': 'AUTO'});
-    expect(v.hasFan || v.hasPump, isFalse);
+    expect(v.hasWater, isFalse);
     expect(v.doorOpen, isTrue);
     v.received = DateTime.now().subtract(const Duration(seconds: 25));
     expect(v.fresh, isFalse);

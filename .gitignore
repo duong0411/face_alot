@@ -65,6 +65,8 @@ firmware/**/build/
 # Không commit service account / admin private key.
 server/gas_fcm_bridge/serviceAccount.json
 server/gas_fcm_bridge/data/
+server/xiaozhi_mcp_bridge/.env
+server/xiaozhi_mcp_bridge/node_modules/
 **/firebase-adminsdk*.json
 **/faceServiceAccountKey.json
 **/serviceAccountKey.json

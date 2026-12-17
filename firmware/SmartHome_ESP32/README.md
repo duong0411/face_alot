@@ -38,3 +38,16 @@ Chip ID MQTT: **`esp32`** (khác ESP8266 `123`).
 ## WiFi portal
 
 Double-reset → AP `SmartHome` → `192.168.4.1`.
+
+## Xiaozhi MCP (giọng nói)
+
+Bridge Docker ánh xạ tool Xiaozhi → MQTT chip `esp32` (bơm, ẩm, mực nước, đèn, quạt, cửa):
+
+[`../../server/xiaozhi_mcp_bridge`](../../server/xiaozhi_mcp_bridge)
+
+```bat
+cd D:\duongpv\face_alot\server\xiaozhi_mcp_bridge
+docker compose up -d --build
+```
+
+Prompt agent: `server/xiaozhi_mcp_bridge/XIAOZHI_SMART_HOME_PROMPT.md`

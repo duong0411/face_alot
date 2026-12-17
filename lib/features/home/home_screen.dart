@@ -163,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _HubAction(
                       icon: Icons.home_rounded,
                       title: 'Điều khiển nhà',
-                      subtitle: 'Đèn · quạt · bơm · cửa',
+                      subtitle: 'Đèn · cửa · cảm biến',
                       accent: AppColors.sage,
                       delay: 0,
                       onTap: () => Navigator.push(
@@ -259,7 +259,7 @@ class _ChipIdCard extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Mỗi ESP8266 có một Chip ID — nhập đúng ID để nối riêng nhà đó.',
+              'Mỗi bộ điều khiển có một Chip ID — nhập đúng ID để nối riêng nhà đó.',
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.inkSoft,
                   ),

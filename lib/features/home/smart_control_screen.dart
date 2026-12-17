@@ -225,7 +225,7 @@ class _SmartControlScreenState extends State<SmartControlScreen> {
                           ),
                           const SizedBox(height: 10),
                           _VitalsStrip(v: v),
-                          if (v.hasPump) ...[
+                          if (v.hasWater) ...[
                             const SizedBox(height: 10),
                             _ExtraVitals(v: v),
                           ],
@@ -571,11 +571,7 @@ class DevicePanel extends StatelessWidget {
     final auto = v.mode == 'AUTO';
     return LayoutBuilder(
       builder: (context, c) {
-        final cols = c.maxWidth > 760
-            ? 4
-            : c.maxWidth < 280
-            ? 1
-            : 2;
+        final cols = c.maxWidth < 280 ? 1 : 2;
         Widget tile(
           String key,
           String title,
@@ -662,22 +658,6 @@ class DevicePanel extends StatelessWidget {
               v.lightOn,
               const Color(0xffa76605),
             ),
-            if (v.hasFan)
-              tile(
-                v.fanKey,
-                'Quạt',
-                Icons.air_rounded,
-                v.fanOn,
-                const Color(0xff02796f),
-              ),
-            if (v.hasPump)
-              tile(
-                'pump',
-                'Bơm nước',
-                Icons.water_drop_outlined,
-                v.pumpOn,
-                const Color(0xff246db3),
-              ),
             tile(
               'door_livingroom1',
               'Cửa',
@@ -754,15 +734,10 @@ class _RulesEditorState extends State<_RulesEditor> {
     }
 
     String? invalid;
-    if (v.hasFan &&
-        r.containsKey('tempFanOn') &&
-        val('tempFanOff') >= val('tempFanOn')) {
-      invalid = 'Nhiệt độ tắt quạt phải thấp hơn nhiệt độ bật.';
-    }
-    if (v.hasPump && val('soilDryOn') >= val('soilWetOff')) {
+    if (v.hasWater && val('soilDryOn') >= val('soilWetOff')) {
       invalid = 'Ngưỡng đất khô phải thấp hơn ngưỡng đủ ẩm.';
     }
-    if (v.hasPump && val('waterOkCm') >= val('waterEmptyCm')) {
+    if (v.hasWater && val('waterOkCm') >= val('waterEmptyCm')) {
       invalid = 'Khoảng cách đầy phải nhỏ hơn khoảng cách cạn.';
     }
     return SoftPanel(
@@ -775,35 +750,33 @@ class _RulesEditorState extends State<_RulesEditor> {
         title: const Text('Cài đặt tự động'),
         children: [
           toggle('darkLightOn', 'Bật đèn khi trời tối'),
-          if (v.hasFan) ...[
-            slider('tempFanOn', 'Bật quạt từ', '°C', 0, 60, steps: 2),
-            slider(
-              'tempFanOff',
-              'Tắt quạt khi xuống đến',
-              '°C',
-              0,
-              60,
-              steps: 2,
-            ),
-          ],
-          if (v.hasPump) ...[
+          if (v.hasWater) ...[
             const Divider(),
-            toggle('autoPumpSoil', 'Bơm khi đất khô'),
             slider('soilDryOn', 'Đất khô từ ngưỡng này trở xuống', '%', 0, 90),
             slider('soilWetOff', 'Đất đủ ẩm từ', '%', 1, 100),
-            toggle('autoPumpEmpty', 'Bơm khi bể cạn'),
-            slider('waterEmptyCm', 'Khoảng cách khi cạn', 'cm', 1, 400),
-            slider('waterOkCm', 'Khoảng cách khi đủ nước', 'cm', 0, 399),
-            toggle('stopPumpRain', 'Dừng bơm khi mưa'),
+            slider(
+              'waterEmptyCm',
+              'Khoảng cách khi cạn',
+              'cm',
+              1,
+              400,
+              steps: 2,
+            ),
+            slider(
+              'waterOkCm',
+              'Khoảng cách khi đủ nước',
+              'cm',
+              0,
+              399,
+              steps: 2,
+            ),
             toggle('buzzerOnEmpty', 'Báo còi khi bể cạn'),
           ],
           const Divider(),
-          if (!v.hasPump)
+          if (r.containsKey("gasScaleMax"))
             slider('gasThreshold', 'Ngưỡng cảm biến gas', 'ADC', 0, 1023),
           toggle('gasOpenDoor', 'Mở cửa khi có cảnh báo gas'),
           slider('doorHoldSec', 'Thời gian giữ cửa', 'giây', 1, 60),
-          if (v.hasFan) toggle('gasFanOn', 'Bật quạt khi có cảnh báo gas'),
-          if (v.hasPump) toggle('gasPumpOn', 'Bật bơm khi có cảnh báo gas'),
           toggle('buzzerOnGas', 'Báo còi khi có gas'),
           if (invalid != null)
             Text(invalid, style: const TextStyle(color: AppColors.danger)),

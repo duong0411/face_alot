@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Đèn, bơm, cửa — điều khiển nhà và mở cửa bằng khuôn mặt.',
+                'Điều khiển đèn, theo dõi cảm biến và mở cửa bằng khuôn mặt.',
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                       color: AppColors.inkSoft,
                       height: 1.4,

@@ -652,9 +652,11 @@ class DevicePanel extends StatelessWidget {
           runSpacing: 12,
           children: [
             tile(
-              'led1',
+              v.lightKey,
               'Đèn',
-              Icons.lightbulb_outline_rounded,
+              v.lightOn
+                  ? Icons.lightbulb_rounded
+                  : Icons.lightbulb_outline_rounded,
               v.lightOn,
               const Color(0xffa76605),
             ),

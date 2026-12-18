@@ -15,16 +15,22 @@ class HomeVitals {
   bool gasAlert = false,
       dark = false,
       lightOn = false,
+      fanOn = false,
       soilDry = false,
       raining = false,
       waterEmpty = false,
-      hasWater = false;
+      hasWater = false,
+      hasFan = false;
   String mode = 'MANUAL';
   DateTime? received;
   Map<String, dynamic> rules = {};
   bool get doorOpen => door > 10;
   bool get fresh =>
       received != null && DateTime.now().difference(received!).inSeconds < 20;
+
+  /// ESP8266 đã giao: topic led1 đang đóng quạt, đèn thật nằm ở topic fan.
+  bool get swappedLightFan => hasFan && !hasWater;
+  String get lightKey => swappedLightFan ? 'fan_livingroom' : 'led1';
 
   void ingest(Map<String, dynamic> j) {
     if (j['light'] == null ||
@@ -37,11 +43,13 @@ class HomeVitals {
     gas = (j['gas'] as num?)?.toInt() ?? gas;
     gasAlert = j['gasAlert'] == 1;
     dark = j['dark'] == 1;
-    lightOn = j['light'] == 'ON';
     hasWater =
         j.containsKey('waterCm') &&
         j.containsKey('soil') &&
         j.containsKey('rain');
+    hasFan = j.containsKey('fan');
+    fanOn = j['fan'] == 'ON';
+    lightOn = swappedLightFan ? fanOn : j['light'] == 'ON';
     door = (j['door'] as num).toInt();
     mode = j['mode'];
     final pct = j['soilPct'] ?? j['soil'];
@@ -123,6 +131,7 @@ class HomeMqtt extends ChangeNotifier {
         'mode',
         'rules',
         'led1',
+        'fan_livingroom',
         'door_livingroom1',
       ]) {
         c.subscribe(_topic(key), MqttQos.atMostOnce);
@@ -158,7 +167,8 @@ class HomeMqtt extends ChangeNotifier {
       v.door = (j['value'] as num).toInt();
     } else if (['ON', 'OFF'].contains(j['value'])) {
       final on = j['value'] == 'ON';
-      if (topic == _topic('led1')) v.lightOn = on;
+      if (topic == _topic(v.lightKey)) v.lightOn = on;
+      if (topic == _topic('fan_livingroom')) v.fanOn = on;
     }
   }
 
@@ -181,7 +191,7 @@ class HomeMqtt extends ChangeNotifier {
   void toggle(String key, bool on) {
     if (!ready) return;
     if (key != 'door_livingroom1' && vitals.mode == 'AUTO') return;
-    if (!['led1', 'door_livingroom1'].contains(key)) {
+    if (![vitals.lightKey, 'door_livingroom1'].contains(key)) {
       return;
     }
     _send('cmnd/${_chip}_$key/POWER', on ? 'ON' : 'OFF');

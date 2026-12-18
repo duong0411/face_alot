@@ -660,6 +660,14 @@ class DevicePanel extends StatelessWidget {
               v.lightOn,
               const Color(0xffa76605),
             ),
+            if (v.hasFan)
+              tile(
+                v.fanKey,
+                'Quạt',
+                Icons.air_rounded,
+                v.fanOn,
+                const Color(0xff02796f),
+              ),
             tile(
               'door_livingroom1',
               'Cửa',
@@ -736,6 +744,11 @@ class _RulesEditorState extends State<_RulesEditor> {
     }
 
     String? invalid;
+    if (v.hasFan &&
+        r.containsKey('tempFanOn') &&
+        val('tempFanOff') >= val('tempFanOn')) {
+      invalid = 'Nhiệt độ tắt quạt phải thấp hơn nhiệt độ bật.';
+    }
     if (v.hasWater && val('soilDryOn') >= val('soilWetOff')) {
       invalid = 'Ngưỡng đất khô phải thấp hơn ngưỡng đủ ẩm.';
     }
@@ -752,6 +765,17 @@ class _RulesEditorState extends State<_RulesEditor> {
         title: const Text('Cài đặt tự động'),
         children: [
           toggle('darkLightOn', 'Bật đèn khi trời tối'),
+          if (v.hasFan) ...[
+            slider('tempFanOn', 'Bật quạt từ', '°C', 0, 60, steps: 2),
+            slider(
+              'tempFanOff',
+              'Tắt quạt khi xuống đến',
+              '°C',
+              0,
+              60,
+              steps: 2,
+            ),
+          ],
           if (v.hasWater) ...[
             const Divider(),
             slider('soilDryOn', 'Đất khô từ ngưỡng này trở xuống', '%', 0, 90),
@@ -778,6 +802,7 @@ class _RulesEditorState extends State<_RulesEditor> {
           if (r.containsKey("gasScaleMax"))
             slider('gasThreshold', 'Ngưỡng cảm biến gas', 'ADC', 0, 1023),
           toggle('gasOpenDoor', 'Mở cửa khi có cảnh báo gas'),
+          if (v.hasFan) toggle('gasFanOn', 'Bật quạt khi có cảnh báo gas'),
           slider('doorHoldSec', 'Thời gian giữ cửa', 'giây', 1, 60),
           toggle('buzzerOnGas', 'Báo còi khi có gas'),
           if (invalid != null)

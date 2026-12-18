@@ -31,6 +31,7 @@ class HomeVitals {
   /// ESP8266 đã giao: topic led1 đang đóng quạt, đèn thật nằm ở topic fan.
   bool get swappedLightFan => hasFan && !hasWater;
   String get lightKey => swappedLightFan ? 'fan_livingroom' : 'led1';
+  String get fanKey => swappedLightFan ? 'led1' : 'fan';
 
   void ingest(Map<String, dynamic> j) {
     if (j['light'] == null ||
@@ -48,8 +49,10 @@ class HomeVitals {
         j.containsKey('soil') &&
         j.containsKey('rain');
     hasFan = j.containsKey('fan');
-    fanOn = j['fan'] == 'ON';
-    lightOn = swappedLightFan ? fanOn : j['light'] == 'ON';
+    final reportedLight = j['light'] == 'ON';
+    final reportedFan = j['fan'] == 'ON';
+    lightOn = swappedLightFan ? reportedFan : reportedLight;
+    fanOn = swappedLightFan ? reportedLight : reportedFan;
     door = (j['door'] as num).toInt();
     mode = j['mode'];
     final pct = j['soilPct'] ?? j['soil'];
@@ -131,6 +134,7 @@ class HomeMqtt extends ChangeNotifier {
         'mode',
         'rules',
         'led1',
+        'fan',
         'fan_livingroom',
         'door_livingroom1',
       ]) {
@@ -168,7 +172,7 @@ class HomeMqtt extends ChangeNotifier {
     } else if (['ON', 'OFF'].contains(j['value'])) {
       final on = j['value'] == 'ON';
       if (topic == _topic(v.lightKey)) v.lightOn = on;
-      if (topic == _topic('fan_livingroom')) v.fanOn = on;
+      if (v.hasFan && topic == _topic(v.fanKey)) v.fanOn = on;
     }
   }
 
@@ -191,7 +195,11 @@ class HomeMqtt extends ChangeNotifier {
   void toggle(String key, bool on) {
     if (!ready) return;
     if (key != 'door_livingroom1' && vitals.mode == 'AUTO') return;
-    if (![vitals.lightKey, 'door_livingroom1'].contains(key)) {
+    if (![
+      vitals.lightKey,
+      if (vitals.hasFan) vitals.fanKey,
+      'door_livingroom1',
+    ].contains(key)) {
       return;
     }
     _send('cmnd/${_chip}_$key/POWER', on ? 'ON' : 'OFF');

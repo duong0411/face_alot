@@ -16,12 +16,14 @@ const XIAOZHI_URL = process.env.XIAOZHI_URL || '';
 const MQTT_URL = process.env.MQTT_URL || 'wss://mqtt.duynguyen.io.vn/mqtt';
 const CHIP_ID = process.env.CHIP_ID || 'esp32';
 const PORT = Number(process.env.PORT || 8790);
+/** ESP8266 chip 123 đã giao: led1 = quạt thật, fan_livingroom = đèn thật. */
+const SWAPPED_ESP8266 = CHIP_ID === '123';
 
 const DEV = {
-  light: `${CHIP_ID}_led1`,
+  light: SWAPPED_ESP8266 ? `${CHIP_ID}_fan_livingroom` : `${CHIP_ID}_led1`,
   pump: `${CHIP_ID}_pump`,
   pumpLegacy: `${CHIP_ID}_fan_livingroom`,
-  fan: `${CHIP_ID}_fan`,
+  fan: SWAPPED_ESP8266 ? `${CHIP_ID}_led1` : `${CHIP_ID}_fan`,
   door: `${CHIP_ID}_door_livingroom1`,
   face: `${CHIP_ID}_face_livingroom`,
   mode: `${CHIP_ID}_mode`,
@@ -95,21 +97,23 @@ function connectMqtt() {
   mqttClient.on('connect', () => {
     console.log('[MQTT] connected');
     const subs = [
-      `tele/${DEV.vitals}/status`,
-      `tele/${DEV.mode}/status`,
-      `tele/${DEV.rules}/status`,
-      `tele/${DEV.light}/status`,
-      `tele/${DEV.pump}/status`,
-      `tele/${DEV.pumpLegacy}/status`,
-      `tele/${DEV.fan}/status`,
-      `tele/${DEV.door}/status`,
-      `tele/${DEV.temp}/status`,
-      `tele/${DEV.humi}/status`,
-      `tele/${DEV.gas}/status`,
-      `tele/${DEV.water}/status`,
-      `tele/${DEV.soil}/status`,
-      `tele/${DEV.rain}/status`,
-      `tele/${CHIP_ID}/status`,
+      ...new Set([
+        `tele/${DEV.vitals}/status`,
+        `tele/${DEV.mode}/status`,
+        `tele/${DEV.rules}/status`,
+        `tele/${DEV.light}/status`,
+        `tele/${DEV.pump}/status`,
+        `tele/${DEV.pumpLegacy}/status`,
+        `tele/${DEV.fan}/status`,
+        `tele/${DEV.door}/status`,
+        `tele/${DEV.temp}/status`,
+        `tele/${DEV.humi}/status`,
+        `tele/${DEV.gas}/status`,
+        `tele/${DEV.water}/status`,
+        `tele/${DEV.soil}/status`,
+        `tele/${DEV.rain}/status`,
+        `tele/${CHIP_ID}/status`,
+      ]),
     ];
     mqttClient.subscribe(subs, (err) => {
       if (err) console.error('[MQTT] subscribe error', err.message);
@@ -133,8 +137,13 @@ function connectMqtt() {
       if (json.humi != null) cache.humi = Number(json.humi);
       cache.gasAlert = json.gasAlert == 1 || json.gasAlert === true;
       cache.dark = json.dark == 1 || json.dark === true;
-      if (json.light) cache.light = String(json.light).toUpperCase();
-      if (json.fan) cache.fan = String(json.fan).toUpperCase();
+      if (SWAPPED_ESP8266) {
+        if (json.fan) cache.light = String(json.fan).toUpperCase();
+        if (json.light) cache.fan = String(json.light).toUpperCase();
+      } else {
+        if (json.light) cache.light = String(json.light).toUpperCase();
+        if (json.fan) cache.fan = String(json.fan).toUpperCase();
+      }
       if (json.pump) cache.pump = String(json.pump).toUpperCase();
       if (json.door != null) cache.door = Number(json.door);
       if (json.soil != null) cache.soil = Number(json.soil);
@@ -162,11 +171,15 @@ function connectMqtt() {
     }
 
     if (topic.includes('_led1/')) {
-      cache.light = String(json?.value || raw).replace(/"/g, '').toUpperCase();
+      const onOff = String(json?.value || raw).replace(/"/g, '').toUpperCase();
+      if (SWAPPED_ESP8266) cache.fan = onOff;
+      else cache.light = onOff;
       return;
     }
     if (topic.includes('_pump/') || topic.includes('_fan_livingroom/')) {
-      cache.pump = String(json?.value || raw).replace(/"/g, '').toUpperCase();
+      const onOff = String(json?.value || raw).replace(/"/g, '').toUpperCase();
+      if (SWAPPED_ESP8266 && topic.includes('_fan_livingroom/')) cache.light = onOff;
+      else cache.pump = onOff;
       return;
     }
     if (topic.endsWith(`${DEV.fan}/status`) || topic.includes(`/${DEV.fan}/`)) {
@@ -335,6 +348,13 @@ function bool01(v, fallback) {
   return v ? 1 : 0;
 }
 
+function forceManual() {
+  if (cache.mode === 'AUTO') {
+    pub(DEV.mode, 'MANUAL');
+    cache.mode = 'MANUAL';
+  }
+}
+
 function handleTool(name, args) {
   if (name === 'set_control_mode') {
     const mode = String(args.mode || '').toUpperCase() === 'AUTO' ? 'AUTO' : 'MANUAL';
@@ -345,13 +365,18 @@ function handleTool(name, args) {
 
   if (name === 'control_light') {
     const state = args.state === 'ON' ? 'ON' : 'OFF';
+    forceManual();
     pub(DEV.light, state);
     cache.light = state;
     return `Đã ${state === 'ON' ? 'bật' : 'tắt'} đèn.`;
   }
 
   if (name === 'control_pump') {
+    if (SWAPPED_ESP8266) {
+      return 'Nhà ESP8266 không có bơm nước.';
+    }
     const state = args.state === 'ON' ? 'ON' : 'OFF';
+    forceManual();
     pub(DEV.pump, state);
     pub(DEV.pumpLegacy, state);
     cache.pump = state;
@@ -360,6 +385,7 @@ function handleTool(name, args) {
 
   if (name === 'control_fan') {
     const state = args.state === 'ON' ? 'ON' : 'OFF';
+    forceManual();
     pub(DEV.fan, state);
     cache.fan = state;
     return `Đã ${state === 'ON' ? 'bật' : 'tắt'} quạt.`;
@@ -379,12 +405,17 @@ function handleTool(name, args) {
 
   if (name === 'control_all_devices') {
     const state = args.state === 'ON' ? 'ON' : 'OFF';
+    forceManual();
     pub(DEV.light, state);
-    pub(DEV.pump, state);
-    pub(DEV.pumpLegacy, state);
     pub(DEV.fan, state);
-    cache.light = cache.pump = cache.fan = state;
-    return `Đã gửi ${state} cho đèn, bơm và quạt.`;
+    cache.light = cache.fan = state;
+    if (!SWAPPED_ESP8266) {
+      pub(DEV.pump, state);
+      pub(DEV.pumpLegacy, state);
+      cache.pump = state;
+      return `Đã gửi ${state} cho đèn, bơm và quạt.`;
+    }
+    return `Đã gửi ${state} cho đèn và quạt.`;
   }
 
   if (name === 'set_auto_rules') {
@@ -629,6 +660,9 @@ function startHealthServer() {
   server.listen(PORT, () => console.log(`[HTTP] health http://0.0.0.0:${PORT}/health`));
 }
 
+console.log(
+  `[MAP] chip=${CHIP_ID} light=${DEV.light} fan=${DEV.fan} swapped=${SWAPPED_ESP8266}`,
+);
 connectMqtt();
 connectXiaozhi();
 startHealthServer();

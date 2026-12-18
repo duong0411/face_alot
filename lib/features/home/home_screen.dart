@@ -163,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     _HubAction(
                       icon: Icons.home_rounded,
                       title: 'Điều khiển nhà',
-                      subtitle: 'Đèn · cửa · cảm biến',
+                      subtitle: 'Đèn · quạt · cửa · cảm biến',
                       accent: AppColors.sage,
                       delay: 0,
                       onTap: () => Navigator.push(

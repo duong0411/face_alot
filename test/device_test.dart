@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('ESP32 light tile sends led1', (tester) async {
+  testWidgets('ESP32 light and fan tiles send led1 and fan', (tester) async {
     final v = HomeVitals();
     v.ingest({
       'light': 'OFF',
@@ -34,19 +34,23 @@ void main() {
     await render();
     expect(tester.takeException(), isNull);
     expect(find.text('Bơm nước'), findsNothing);
-    expect(find.text('Quạt'), findsNothing);
+    expect(find.text('Quạt'), findsOneWidget);
     expect(v.lightOn, isFalse);
+    expect(v.fanOn, isTrue);
     await tester.tap(find.text('Đèn'));
     expect(calls.last, 'led1:true');
+    await tester.tap(find.text('Quạt'));
+    expect(calls.last, 'fan:false');
     v.mode = 'AUTO';
     await render();
     await tester.tap(find.text('Đèn'));
-    expect(calls.length, 1);
+    await tester.tap(find.text('Quạt'));
+    expect(calls.length, 2);
     await tester.tap(find.text('Cửa'));
     expect(calls.last, 'door_livingroom1:true');
   });
 
-  testWidgets('ESP8266: Đèn uses the real light relay', (tester) async {
+  testWidgets('ESP8266: Đèn and Quạt use the real relays', (tester) async {
     final v = HomeVitals();
     v.ingest({
       'light': 'OFF',
@@ -56,6 +60,7 @@ void main() {
     });
     expect(v.swappedLightFan, isTrue);
     expect(v.lightOn, isTrue);
+    expect(v.fanOn, isFalse);
     final calls = <String>[];
     tester.view.physicalSize = const Size(320, 740);
     tester.view.devicePixelRatio = 1;
@@ -71,13 +76,17 @@ void main() {
         ),
       ),
     );
+    expect(find.text('Quạt'), findsOneWidget);
     await tester.tap(find.text('Đèn'));
-    expect(calls.single, 'fan_livingroom:false');
+    expect(calls.last, 'fan_livingroom:false');
+    await tester.tap(find.text('Quạt'));
+    expect(calls.last, 'led1:true');
   });
 
   test('No second relay for incomplete telemetry; stale frames expire', () {
     final v = HomeVitals()..ingest({'door': 90, 'light': 'ON', 'mode': 'AUTO'});
     expect(v.hasWater, isFalse);
+    expect(v.hasFan, isFalse);
     expect(v.swappedLightFan, isFalse);
     expect(v.doorOpen, isTrue);
     v.received = DateTime.now().subtract(const Duration(seconds: 25));

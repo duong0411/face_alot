@@ -21,14 +21,10 @@ App Flutter nhà thông minh: **đăng nhập API Docker**, **đăng ký khuôn 
 | Vai trò | Nguồn | Runtime |
 |--------|--------|---------|
 | Detect (nhẹ) | OpenCV **YuNet** ~213KB (thay BlazeFace TFLite — MediaPipe không convert NCNN trực tiếp) | `face_detect.param/.bin` |
-| Recognize | **MobileFaceNet_128.onnx** → `onnx2ncnn` | `mobilefacenet.param/.bin` |
-| Match | Cosine, ngưỡng `0.45` | FFI |
+| Recognize | **Backbone_best_int8.onnx** → bỏ QDQ, `onnx2ncnn`, fp16 | `backbone.param/.bin` |
+| Match | Cosine, ngưỡng `0.56` | server |
 
-Chuyển model:
-
-```bat
-tools\ncnn_bin\onnx2ncnn.exe assets\models\MobileFaceNet_128.sim.onnx assets\models\mobilefacenet.param assets\models\mobilefacenet.bin
-```
+Model nhận diện nhận ảnh 112×112 RGB 0–255, graph tự trừ 127.5 và nhân 0.078125, đầu ra 512 chiều. Blob vào `input`, blob ra `output`.
 
 ## Chạy local
 

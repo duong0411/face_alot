@@ -2,10 +2,8 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
 
 import '../../core/api/face_api.dart';
-import '../../core/providers/auth_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/home_atmosphere.dart';
 import '../../face_ncnn/face_image.dart';
@@ -61,7 +59,6 @@ class _FaceRegisterScreenState extends State<FaceRegisterScreen> {
       if (!mounted) return;
       setState(() {
         _ready = true;
-        _nameCtrl.text = context.read<AuthProvider>().user?.name ?? '';
         _status = 'Chụp hoặc tải ảnh → hệ thống tự kiểm tra mặt';
       });
     } catch (e) {
@@ -259,41 +256,6 @@ class _FaceRegisterScreenState extends State<FaceRegisterScreen> {
     _nameCtrl.removeListener(_onNameChanged);
     _nameCtrl.dispose();
     super.dispose();
-  }
-
-  Widget _memberRow(Map<String, dynamic> person) {
-    final name = '${person['name'] ?? ''}'.trim();
-    final duplicated = _sameNameCount(name) > 1;
-    final samples = person['sampleCount'];
-    return Row(
-      children: [
-        Icon(
-          duplicated ? Icons.warning_amber_rounded : Icons.person_rounded,
-          color: duplicated ? AppColors.amber : AppColors.sage,
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                name.isEmpty ? 'Chưa có tên' : name,
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              Text(
-                duplicated
-                    ? 'Trùng tên'
-                    : '${samples ?? 0} ảnh mẫu',
-                style: TextStyle(
-                  color: duplicated ? AppColors.amber : AppColors.inkSoft,
-                  fontSize: 12,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
   }
 
   @override
@@ -526,43 +488,20 @@ class _FaceRegisterScreenState extends State<FaceRegisterScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      'Thành viên đã đăng ký',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                  TextButton.icon(
-                    onPressed: (_ready && !_syncing) ? _syncPeople : null,
-                    icon: _syncing
-                        ? const SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.sync_rounded),
-                    label: const Text('Đồng bộ'),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              SoftPanel(
-                child: _people.isEmpty
-                    ? const Text(
-                        'Chưa có thành viên',
-                        style: TextStyle(color: AppColors.inkSoft),
-                      )
-                    : Column(
-                        children: [
-                          for (var i = 0; i < _people.length; i++) ...[
-                            if (i > 0) const Divider(height: 16),
-                            _memberRow(_people[i]),
-                          ],
-                        ],
-                      ),
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: (_ready && !_syncing) ? _syncPeople : null,
+                  icon: _syncing
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.sync_rounded),
+                  label: const Text('Đồng bộ'),
+                ),
               ),
             ],
           ),

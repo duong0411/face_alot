@@ -15,7 +15,10 @@ class AppConfig {
     defaultValue: 'https://duynguyen.io.vn',
   );
 
-  static const String mqttWss = 'wss://mqtt.duynguyen.io.vn/mqtt';
+  static const String mqttWss = String.fromEnvironment(
+    'MQTT_WSS',
+    defaultValue: 'wss://mqtt.duynguyen.io.vn/mqtt',
+  );
 
   static const String _prefsChipId = 'chip_id';
 
@@ -67,7 +70,4 @@ class AppConfig {
   static String get teleWater => 'tele/${chipId}_water/status';
   static String get teleSoil => 'tele/${chipId}_soil/status';
   static String get teleRain => 'tele/${chipId}_rain/status';
-
-  /// Cooldown giữa 2 lần mở cửa (ms)
-  static const int doorCooldownMs = 5000;
 }

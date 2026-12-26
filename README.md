@@ -33,6 +33,13 @@ flutter pub get
 flutter run
 ```
 
+Model AI không nằm trong git. Máy mới clone (hoặc mất file sau khi đổi nhánh) lấy lại bằng Git Bash:
+
+```bash
+git fetch origin 063a2262b648b8d7ebd5faeef257e6adcc73f9b0
+git restore --source=063a2262b648b8d7ebd5faeef257e6adcc73f9b0 -- assets/models
+```
+
 Sau khi cấu hình Firebase (xem `docs/FCM_SETUP.md`):
 
 ```bat
